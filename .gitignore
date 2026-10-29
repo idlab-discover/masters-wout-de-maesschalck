@@ -1,0 +1,21 @@
+# Third-party sources and build products (see README for install steps)
+qemu*/
+svsm*/
+edk2/
+igvm/
+keylime/
+keylime-venv/
+keylime-state/
+rust-keylime/
+svsm-guest/
+*.pem
+*.key
+*.crt
+*.img
+*.qcow2
+*.raw
+*.efi
+*.squashfs
+*.fd
+*.bak
+*.log
