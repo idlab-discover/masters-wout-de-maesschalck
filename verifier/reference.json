@@ -1,0 +1,11 @@
+{
+  "_comment": "Reference values for svsm_ek_check.py on cc-education1 (2026-10-23). ark_sha256: AMD Turin ARK, pinned from the virtee sev 7.1.0 crate, matched KDS on 2026-10-23. measurements: launch digest of the 7.1-set IGVM (SVSM + OVMF). min_tcb: the current firmware; raise it when AMD publishes a fix that requires newer firmware. chip_ids: optional allow-list of chips.",
+  "ark_sha256": "1F:08:41:61:A4:4B:B6:D9:37:78:A9:04:87:7D:48:19:CA:FA:5D:05:EF:41:93:B2:DE:D9:DD:9C:73:DD:3F:6A",
+  "measurements": [
+    "9b132a548f4a634ca351d0c86eb8d63977719da3454614199abf6ccebae8719b5f9cd9656a5eb9125d340dec5f21ac3d"
+  ],
+  "min_tcb": {"fmc": 1, "bl": 1, "tee": 1, "snp": 4, "ucode": 82},
+  "allow_debug": false,
+  "allow_migration_agent": false,
+  "chip_ids": ["d33669b55329ddc4"]
+}
