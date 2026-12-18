@@ -1,0 +1,227 @@
+== run-ab ROUNDS=31 VARIANTS='release' ATTEST=1 2026-12-09T09:45:10Z MEM=4G host cc-education1 kernel 7.1.0-svsm+
+ad081121a0245f16427184fac821344bbe24faf2d350bc65daf80b88cb9dda39  /home/wout/svsm_test/OVMF_COCONUT.fd
+2c2b9d1896269a23017b1bddc24296e8f218cb4fb223fa7313ad447ccb575f6f  /home/wout/svsm_test/release-fw/OVMF_RELEASE.fd
+ff9a6284f985e127e8c634530878d63da573f76105184b5a24791725b862d295  /home/wout/svsm_test/svsm-v71/bin/coconut-qemu.igvm
+767107f43fd788ebcde60b00f35626898f0247dcd5153d30fee02e6fbefb1e50  /home/wout/svsm_test/release-fw/coconut-qemu-release.igvm
+8b5a2fec7d9985b0d7e0d874fde6da1ea51badc0c1d7928e44152782e55d2c1b  /home/wout/svsm_test/release-fw/esp-nosvsm-current.img
+9902c00c1455c36c10452d61cbe12b7c1442644ea325d4b95aac5909898fa53a  /home/wout/svsm_test/svsm-guest/esp-verity.img
+5eeb9ab03e047acee6b757b6372113150e63060f590305411e22ac067632aeed  /home/wout/svsm_test/svsm-guest/rootfs.img
+3c9c7a9623274f3e61e065d77b66f235851ec0debc631ae2001daf31ca4f990c  /home/wout/svsm_test/svsm-check/reference.json
+== release plain boot 1 09:45:11
+   ok
+== release nosvsm boot 1 09:45:33
+   ok
+== release svsm boot 1 09:46:02
+   attest-auto exit 0
+   ok
+== release plain boot 2 09:46:37
+   ok
+== release nosvsm boot 2 09:46:59
+   ok
+== release svsm boot 2 09:47:28
+   attest-auto exit 0
+   ok
+== release plain boot 3 09:48:04
+   ok
+== release nosvsm boot 3 09:48:26
+   ok
+== release svsm boot 3 09:48:55
+   attest-auto exit 0
+   ok
+== release plain boot 4 09:49:31
+   ok
+== release nosvsm boot 4 09:49:53
+   ok
+== release svsm boot 4 09:50:22
+   attest-auto exit 0
+   ok
+== release plain boot 5 09:50:58
+   ok
+== release nosvsm boot 5 09:51:20
+   ok
+== release svsm boot 5 09:51:49
+   attest-auto exit 0
+   ok
+== release plain boot 6 09:52:24
+   ok
+== release nosvsm boot 6 09:52:46
+   ok
+== release svsm boot 6 09:53:15
+   attest-auto exit 0
+   ok
+== release plain boot 7 09:53:50
+   ok
+== release nosvsm boot 7 09:54:12
+   ok
+== release svsm boot 7 09:54:41
+   attest-auto exit 0
+   ok
+== release plain boot 8 09:55:17
+   ok
+== release nosvsm boot 8 09:55:39
+   ok
+== release svsm boot 8 09:56:08
+   attest-auto exit 0
+   ok
+== release plain boot 9 09:56:43
+   ok
+== release nosvsm boot 9 09:57:06
+   ok
+== release svsm boot 9 09:57:35
+   attest-auto exit 0
+   ok
+== release plain boot 10 09:58:10
+   ok
+== release nosvsm boot 10 09:58:32
+   ok
+== release svsm boot 10 09:59:01
+   attest-auto exit 0
+   ok
+== release plain boot 11 09:59:36
+   ok
+== release nosvsm boot 11 09:59:59
+   ok
+== release svsm boot 11 10:00:28
+   attest-auto exit 0
+   ok
+== release plain boot 12 10:01:03
+   ok
+== release nosvsm boot 12 10:01:25
+   ok
+== release svsm boot 12 10:01:54
+   attest-auto exit 0
+   ok
+== release plain boot 13 10:02:29
+   ok
+== release nosvsm boot 13 10:02:51
+   ok
+== release svsm boot 13 10:03:20
+   attest-auto exit 0
+   ok
+== release plain boot 14 10:03:56
+   ok
+== release nosvsm boot 14 10:04:18
+   ok
+== release svsm boot 14 10:04:47
+   attest-auto exit 0
+   ok
+== release plain boot 15 10:05:21
+   ok
+== release nosvsm boot 15 10:05:43
+   ok
+== release svsm boot 15 10:06:12
+   attest-auto exit 0
+   ok
+== release plain boot 16 10:06:47
+   ok
+== release nosvsm boot 16 10:07:09
+   ok
+== release svsm boot 16 10:07:38
+   attest-auto exit 0
+   ok
+== release plain boot 17 10:08:14
+   ok
+== release nosvsm boot 17 10:08:36
+   ok
+== release svsm boot 17 10:09:05
+   attest-auto exit 0
+   ok
+== release plain boot 18 10:09:40
+   ok
+== release nosvsm boot 18 10:10:03
+   ok
+== release svsm boot 18 10:10:32
+   attest-auto exit 0
+   ok
+== release plain boot 19 10:11:07
+   ok
+== release nosvsm boot 19 10:11:29
+   ok
+== release svsm boot 19 10:11:58
+   attest-auto exit 0
+   ok
+== release plain boot 20 10:12:33
+   ok
+== release nosvsm boot 20 10:12:56
+   ok
+== release svsm boot 20 10:13:24
+   attest-auto exit 0
+   ok
+== release plain boot 21 10:13:59
+   ok
+== release nosvsm boot 21 10:14:22
+   ok
+== release svsm boot 21 10:14:51
+   attest-auto exit 0
+   ok
+== release plain boot 22 10:15:26
+   ok
+== release nosvsm boot 22 10:15:48
+   ok
+== release svsm boot 22 10:16:17
+   attest-auto exit 0
+   ok
+== release plain boot 23 10:16:50
+   ok
+== release nosvsm boot 23 10:17:13
+   ok
+== release svsm boot 23 10:17:42
+   attest-auto exit 0
+   ok
+== release plain boot 24 10:18:17
+   ok
+== release nosvsm boot 24 10:18:40
+   ok
+== release svsm boot 24 10:19:09
+   attest-auto exit 0
+   ok
+== release plain boot 25 10:19:42
+   ok
+== release nosvsm boot 25 10:20:05
+   ok
+== release svsm boot 25 10:20:34
+   attest-auto exit 0
+   ok
+== release plain boot 26 10:21:09
+   ok
+== release nosvsm boot 26 10:21:31
+   ok
+== release svsm boot 26 10:22:00
+   attest-auto exit 0
+   ok
+== release plain boot 27 10:22:35
+   ok
+== release nosvsm boot 27 10:22:58
+   ok
+== release svsm boot 27 10:23:27
+   attest-auto exit 0
+   ok
+== release plain boot 28 10:24:02
+   ok
+== release nosvsm boot 28 10:24:24
+   ok
+== release svsm boot 28 10:24:54
+   attest-auto exit 0
+   ok
+== release plain boot 29 10:25:29
+   ok
+== release nosvsm boot 29 10:25:51
+   ok
+== release svsm boot 29 10:26:20
+   attest-auto exit 0
+   ok
+== release plain boot 30 10:26:55
+   ok
+== release nosvsm boot 30 10:27:18
+   ok
+== release svsm boot 30 10:27:47
+   attest-auto exit 0
+   ok
+== release plain boot 31 10:28:22
+   ok
+== release nosvsm boot 31 10:28:44
+   ok
+== release svsm boot 31 10:29:13
+   attest-auto exit 0
+   ok
+== done; analyse: python3 /home/wout/svsm_test/bench/analyse.py /home/wout/svsm_test/logs/e28-n30-release-4g/release --skip-first

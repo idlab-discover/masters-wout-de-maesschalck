@@ -1,0 +1,9 @@
+{
+  "time_utc": "2026-12-09T09:59:20Z",
+  "client": "127.0.0.1",
+  "agent_uuid": "d432fbb3-d2f1-4a97-9ef7-75bd81c00000",
+  "nonce_sha256": "d28c85a7c174ecae",
+  "pk_sha256": "89d59f66e673216f",
+  "result": "REFUSED",
+  "reason": "SVSM report check failed (exit 1): manifest EK == Keylime's EK"
+}

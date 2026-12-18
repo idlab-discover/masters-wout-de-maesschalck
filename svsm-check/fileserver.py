@@ -1,8 +1,8 @@
-# Tiny HTTP server for the guest (no SSH): GET downloads files from this
-# directory, PUT uploads a file into it. Bound to 127.0.0.1, which the guest
-# reaches as 10.0.2.2 through slirp; nothing else on the network can reach it.
+# Tiny HTTP server for the guest on 127.0.0.1 (the guest reaches it as 10.0.2.2): GET downloads, PUT uploads.
 import http.server, os
+# Serves this folder; PUT stores an upload.
 class H(http.server.SimpleHTTPRequestHandler):
+    # Store the request body under the URL's base name.
     def do_PUT(self):
         name = os.path.basename(self.path.rstrip('/')) or 'upload.bin'
         with open(name, 'wb') as f:

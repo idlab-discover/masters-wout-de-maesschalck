@@ -1,0 +1,9 @@
+{
+  "time_utc": "2026-12-09T10:00:52Z",
+  "client": "127.0.0.1",
+  "agent_uuid": "d432fbb3-d2f1-4a97-9ef7-75bd81c00000",
+  "nonce_sha256": "cb6938e6729c9b0c",
+  "pk_sha256": "7ff8969faf4b07f8",
+  "result": "RELEASED",
+  "reason": "all checks passed"
+}

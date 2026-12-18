@@ -1,0 +1,9 @@
+{
+  "time_utc": "2026-12-09T09:10:14Z",
+  "client": "127.0.0.1",
+  "agent_uuid": "d432fbb3-d2f1-4a97-9ef7-75bd81c00000",
+  "nonce_sha256": "efecd99cb7eb27d0",
+  "pk_sha256": "1a1af23dce1db521",
+  "result": "REFUSED",
+  "reason": "SVSM report check failed (exit 1): measurement allowed"
+}

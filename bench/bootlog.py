@@ -1,22 +1,13 @@
 #!/usr/bin/env python3
-"""bootlog.py -- run a VM launcher in a pseudo-terminal and timestamp every console line (E27).
+"""bootlog.py: E28, run a VM launcher in a pseudo-terminal and timestamp every console line.
 
-The launcher (launch-vm.sh, or launch-vm-nosvsm.sh) runs unchanged; this program sits between it
-and your terminal, like `script`, and writes
-
-    PREFIX.console.tsv   <host epoch of the line's first byte> TAB <line, ANSI escapes removed>
-    PREFIX.debugcon.tsv  the same for the OVMF/SVSM debug port (only with --debugcon-fifo)
-    PREFIX.meta.json     start/end times, the QEMU exec time (from qemu-stamp.sh), the guest block
-
-All times are the host's wall clock (time.time()), so they line up with the KBS's and the gate's
-run folders, which are named and stamped with the same clock.
-
-Optionally it logs in on the serial console (--login root:toor), waits in the guest until the boot
-has finished (--guest-wait S: `systemctl is-system-running --wait`), prints systemd's own timestamps
-between @@BEGIN and @@END, and quits QEMU with Ctrl-A x (--quit). --timeout S quits QEMU in any case.
+Writes PREFIX.console.tsv (host epoch of each line's first byte, TAB, the line), PREFIX.debugcon.tsv (the same for
+the OVMF/SVSM debug port, with --debugcon-fifo) and PREFIX.meta.json (start/end, QEMU exec time, the guest block).
+Optionally logs in on the serial console, waits until the guest's boot has finished, prints systemd's own
+timestamps between @@BEGIN and @@END, and quits QEMU with Ctrl-A x.
 
 Usage:
-    bootlog.py --out ~/svsm_test/logs/e27/svsm-01 [--debugcon-fifo FIFO] [--login root:toor]
+    bootlog.py --out PREFIX [--debugcon-fifo FIFO] [--login root:toor]
                [--guest-wait 300] [--quit] [--timeout 900] -- LAUNCHER [ARGS...]
 Standard library only.
 """
@@ -47,8 +38,7 @@ UNITS = ("tpm2.target sysinit.target basic.target svsm-verifier-config.service k
 
 
 def guest_script(wait: int) -> str:
-    """One line typed into the guest's root shell. The markers are split with "" so the echo of the
-    typed line itself never matches @@BEGIN / @@END; only the output does."""
+    """One line typed into the guest's root shell: waits for the boot, prints systemd's timestamps."""
     return (
         f'W={int(wait)}; B=@@BE""GIN; E=@@E""ND; '
         f'[ "$W" -gt 0 ] && timeout "$W" systemctl is-system-running --wait >/dev/null 2>&1; '
@@ -65,6 +55,7 @@ def guest_script(wait: int) -> str:
 class Lines:
     """Splits a byte stream into lines, each stamped with the time its first byte arrived."""
 
+    # Open the output file.
     def __init__(self, path):
         self.f = open(path, "w", buffering=1)
         self.buf = b""
@@ -73,6 +64,7 @@ class Lines:
         self.records = []                     # (t, text), kept for the matching below
         self.nbytes = 0
 
+    # Add received bytes; write every completed line with the time its first byte arrived.
     def feed(self, data: bytes, now: float):
         self.nbytes += len(data)
         parts = data.split(b"\n")
@@ -85,6 +77,7 @@ class Lines:
         if data:
             self.t_last = now
 
+    # Write the buffered line.
     def emit(self, now):
         if self.t_first is None:
             self.t_first = now
@@ -94,20 +87,24 @@ class Lines:
         self.buf, self.t_first = b"", None
         return text
 
+    # The unfinished line, cleaned.
     def partial(self) -> str:
         return ANSI.sub(b"", self.buf).replace(b"\r", b"").decode("utf-8", "replace")
 
+    # Write a partial line that has been idle long enough.
     def flush_idle(self, now):
         if self.buf and now - self.t_last >= IDLE_FLUSH:
             return self.emit(now)
         return None
 
+    # Write what is left and close.
     def close(self, now):
         if self.buf:
             self.emit(now)
         self.f.close()
 
 
+# Thread: timestamp the debug-port FIFO into its own file.
 def debugcon_reader(fifo, out_path, holder):
     lines = Lines(out_path)
     holder["lines"] = lines
@@ -130,6 +127,7 @@ def debugcon_reader(fifo, out_path, holder):
     lines.close(time.time())
 
 
+# Run the launcher, log the console, drive the login and the guest block, write meta.json.
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True, help="path prefix of the output files")
@@ -178,16 +176,19 @@ def main() -> int:
     if interactive:
         tty.setraw(0)
 
+    # Status message on stderr.
     def say(msg):
         sys.stderr.write(f"\r\n[bootlog] {msg}\r\n")
         sys.stderr.flush()
 
+    # Type into the VM's console.
     def send(data: bytes):
         try:
             os.write(fd, data)
         except OSError:
             pass
 
+    # Quit QEMU once (Ctrl-A x).
     def quit_qemu(reason):
         nonlocal quit_sent
         if quit_sent is None:
@@ -196,6 +197,7 @@ def main() -> int:
             send(b"\x01x")
             quit_sent = time.time()
 
+    # Track the @@BEGIN/@@END guest block.
     def handle_line(t, text):
         nonlocal in_block
         m = MARKER.match(text)
@@ -249,8 +251,7 @@ def main() -> int:
             # prompts have no newline: look at the partial line and at the last flushed one
             part = con.partial()
             rule = {"wait_login": LOGIN, "wait_password": PASSWORD, "wait_prompt": PROMPT}.get(state)
-            # the prompt is usually the partial line; a systemd status line printed right after it
-            # would push it into the records, so look at the records since the last step too
+            # The prompt is usually the partial line; also look at the records since the last step.
             hit = None
             if rule and rule.search(part):
                 con.emit(now)                 # record the prompt as its own line before our echo joins it

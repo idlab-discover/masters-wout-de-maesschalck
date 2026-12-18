@@ -1,0 +1,64 @@
+== gate-enroll 2026-12-09T10:15:11Z  agent d432fbb3-d2f1-4a97-9ef7-75bd81c00000  run /home/wout/svsm_test/svsm-check/runs/20261209T101511Z
+== 0. PCR policy: {"4":["17503085f08cf987bfa22845dfe9207ec5a3d1ab7fc325ac2b252e544d5ca6fc"],"12":["73429048c0eec39c36da1c8b36212bc0a5d77c5a849e8e2e60d92468cd057fb3"]}
+== 1. registrar record
+   registered and active; EK sha256 ea1dff89f3d781fb...
+== 2. verifier nonce + evidence from the guest
+   nonce sha256 972e67a6b8ed6f30...
+
+   >>> In the GUEST console (tmux window 1), paste this one line:
+
+cd /root && curl -fsSO http://10.0.2.2:8765/collect-svsm-evidence.sh && bash collect-svsm-evidence.sh
+
+   Waiting up to 300s for evidence.tgz ...
+   evidence.tgz received after ~0s
+   guest used our nonce
+== 3. svsm_ek_check.py
+-- 1. AMD certificate chain
+OK   ARK pinned                   1F:08:41:61:A4:4B:B6:D9… (reference.json ark_sha256)
+OK   ARK self-signed              CN=ARK-Turin
+OK   ASK signed by ARK            CN=SEV-Turin
+OK   VCEK signed by ASK           CN=SEV-VCEK
+OK   certificates in validity     notBefore <= now <= notAfter
+-- 2. VCEK issued for this chip and this TCB
+OK   VCEK TCB == reported TCB     fmc=1 bl=1 tee=1 snp=4 ucode=82
+OK   VCEK hwID == chip ID         report d33669b55329ddc4 / cert d33669b55329ddc4
+-- 3. report signature
+OK   report signed by VCEK        ECDSA P-384 / SHA-384 over bytes 0x000-0x29F
+-- 4. what the hardware vouches for (reference values)
+OK   report version >= 3          version 5 (Turin needs v3+)
+OK   signature algorithm          1 (1 = ECDSA P-384 SHA-384)
+OK   VMPL == 0 (made by the SVSM) VMPL 0
+OK   policy: debug off            policy 0x30000
+OK   policy: no migration agent   MIGRATE_MA=0
+OK   measurement allowed          88bc7fe26e378b2b286b8e86…
+OK   TCB >= minimum               fmc>=1, bl>=1, tee>=1, snp>=4, ucode>=82
+OK   chip ID allow-listed         d33669b55329ddc4
+-- 5. freshness and binding of the manifest
+OK   nonce is 64 bytes            64 bytes (chosen by the verifier)
+OK   REPORT_DATA == sha512(n||m)  binds this manifest to this report, and the report to our nonce
+-- 6. the vTPM EK in the manifest
+OK   manifest well-formed         2 entries: vTPM, UEFI vars
+OK   vTPM entry present           314 bytes
+     (info) UEFI var store: version 0, persistent=0, secure boot=0, db update=0
+-- 7. the link to Keylime
+OK   manifest EK == Keylime's EK  sha256 ea1dff89f3d781fb… (314 bytes)
+== PASS: this EK belongs to a vTPM in an SVSM on a genuine AMD chip
+== 4. decision
+   PASS -> enrolling at the verifier with the PCR policy
+INFO:keylime.config:Reading configuration from ['/home/wout/svsm_test/keylime-conf/logging.conf']
+2026-12-09 10:15:13.450 - keylime.tenant - WARNING - The configuration upgrade templates path /usr/share/keylime/templates does not exist
+2026-12-09 10:15:13.450 - keylime.config - INFO - Reading configuration from ['/home/wout/svsm_test/keylime-conf/tenant.conf']
+2026-12-09 10:15:13.450 - keylime.tenant - INFO - Setting up client TLS...
+2026-12-09 10:15:13.450 - keylime.tenant - INFO - Using default client_cert option for tenant
+2026-12-09 10:15:13.450 - keylime.tenant - INFO - Using default client_key option for tenant
+2026-12-09 10:15:13.450 - keylime.tenant - INFO - No value provided in client_key_password option for tenant, assuming the key is unencrypted
+2026-12-09 10:15:13.455 - keylime.tenant - INFO - TLS is enabled.
+2026-12-09 10:15:13.466 - keylime.tenant - INFO - Using API version 2.6 for registrar communication
+2026-12-09 10:15:13.472 - keylime.tenant - WARNING - Could not detect supported API version. Defaulting to 2.6 (push_model=True, agent_ip=127.0.0.1, agent_port=9002)
+2026-12-09 10:15:13.472 - keylime.tenant - INFO - Using API version 2.6 for agent communication
+2026-12-09 10:15:13.472 - keylime.cli.policies - INFO - TPM PCR Mask from policy is 0x1010
+2026-12-09 10:15:13.476 - keylime.tenant - INFO - Using API version 2.6 for verifier communication
+2026-12-09 10:15:13.491 - keylime.tenant - INFO - Agent Info from Verifier (127.0.0.1:8881):
+{"d432fbb3-d2f1-4a97-9ef7-75bd81c00000": {"v": null, "ip": null, "port": null, "tpm_policy": "{\"4\": [\"17503085f08cf987bfa22845dfe9207ec5a3d1ab7fc325ac2b252e544d5ca6fc\"], \"12\": [\"73429048c0eec39c36da1c8b36212bc0a5d77c5a849e8e2e60d92468cd057fb3\"], \"mask\": \"0x1010\"}", "meta_data": "{}", "has_mb_refstate": 0, "has_runtime_policy": 0, "accept_tpm_hash_algs": ["sha512", "sha384", "sha256"], "accept_tpm_encryption_algs": ["ecc", "rsa"], "accept_tpm_signing_algs": ["ecschnorr", "rsassa"], "hash_alg": "", "enc_alg": "", "sign_alg": "", "verifier_id": "default", "verifier_ip": "127.0.0.1", "verifier_port": 8881, "severity_level": null, "last_event_id": null, "attestation_count": 0, "last_received_quote": 0, "last_successful_attestation": 0, "attestation_status": "PENDING", "attestation_period": "2s", "maximum_attestation_interval": "10s"}}
+2026-12-09 10:15:13.492 - keylime.tenant - INFO - Agent d432fbb3-d2f1-4a97-9ef7-75bd81c00000 (127.0.0.1:9002) added to Verifier (127.0.0.1:8881) after 0 tries
+GATE: ENROLLED (check: keylime_tenant -c cvstatus -u d432fbb3-d2f1-4a97-9ef7-75bd81c00000)

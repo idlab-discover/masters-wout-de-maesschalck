@@ -1,19 +1,12 @@
 #!/bin/bash
-# make-nosvsm-esp.sh -- E27: the boot disk for the no-SVSM baseline.
-#
-# A COPY of esp-verity.img (the vendor UKI + the developer add-on, byte-identical) plus one more
-# add-on, zz-tpm2wait0.addon.efi, whose command line is "systemd.tpm2_wait=0". systemd-stub loads
-# add-ons in file-name order, so it comes after the UKI's "systemd.tpm2_wait=1" and the
-# tpm2-generator takes the last value (to be confirmed on the probe boot: no ~90 s wait in the
-# initrd). Without a TPM, tpm2_wait=1 would make tpm2.target wait for a device that never comes.
-# The attested ESP (esp-verity.img) is not touched; nothing measured changes.
-#
-# Usage:   make-nosvsm-esp.sh          (writes esp-nosvsm.img next to this script)
+# make-nosvsm-esp.sh: E28, boot disk for the baselines: a copy of esp-verity.img plus an add-on with
+# systemd.tpm2_wait=0 (loaded last), so a guest without TPM does not wait for one. The attested ESP is untouched.
+# Usage: make-nosvsm-esp.sh   (NOSVSM_ESP= sets the output; regenerate after every vendor rebuild)
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SVSM_TEST="${SVSM_TEST:-$(dirname "$HERE")}"
 # shellcheck source=/dev/null
-. "$SVSM_TEST/common.sh"
+. "$SVSM_TEST/scripts/common.sh"
 check_tools ukify guestfish
 
 SRC="$ESP_IMG"                                   # esp-verity.img (common.sh)

@@ -1,0 +1,34 @@
+{
+  "cmd": [
+    "/home/wout/svsm_test/bench/launch-vm-nosvsm.sh"
+  ],
+  "start_epoch": 1796811520.2565732,
+  "qemu_exec_epoch": 1796811522.3218694,
+  "login": 1796811540.2117069,
+  "guest_block": [
+    "STATE starting",
+    "VMPL SNP running at VMPL0",
+    "MGR FirmwareTimestampMonotonic=0 LoaderTimestampMonotonic=0 InitRDTimestampMonotonic=2059105 UserspaceTimestampMonotonic=4293177 FinishTimestampMonotonic=0",
+    "UNIT Id=tpm2.target InactiveExitTimestampMonotonic=0 ActiveEnterTimestampMonotonic=0",
+    "UNIT Id=sysinit.target InactiveExitTimestampMonotonic=6390777 ActiveEnterTimestampMonotonic=6390777",
+    "UNIT Id=basic.target InactiveExitTimestampMonotonic=6474707 ActiveEnterTimestampMonotonic=6474707",
+    "UNIT Id=svsm-verifier-config.service InactiveExitTimestampMonotonic=6528061 ActiveEnterTimestampMonotonic=6635443 Result=success",
+    "UNIT Id=keylime-push-agent.service InactiveExitTimestampMonotonic=0 ActiveEnterTimestampMonotonic=0 Result=success",
+    "UNIT Id=svsm-evidence.service InactiveExitTimestampMonotonic=6651054 ActiveEnterTimestampMonotonic=6651054 Result=success",
+    "UNIT Id=svsm-sysext.service InactiveExitTimestampMonotonic=6524170 ActiveEnterTimestampMonotonic=0 Result=success",
+    "UNIT Id=serial-getty@ttyS0.service InactiveExitTimestampMonotonic=6577846 ActiveEnterTimestampMonotonic=6577846 Result=success",
+    "UNIT Id=multi-user.target InactiveExitTimestampMonotonic=0 ActiveEnterTimestampMonotonic=0",
+    "SA Bootup is not yet finished (org.freedesktop.systemd1.Manager.FinishTimestampMonotonic=0).",
+    "SA Please try again later.",
+    "SA Hint: Use 'systemctl list-jobs' to see active jobs"
+  ],
+  "end_reason": "guest block done",
+  "debugcon": {
+    "opened_epoch": 1796811522.3679783,
+    "bytes": 0,
+    "error": null
+  },
+  "end_epoch": 1796811544.1153693,
+  "exit_status": 0,
+  "console_bytes": 80984
+}

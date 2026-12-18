@@ -1,0 +1,122 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "check": "ARK pinned",
+      "ok": true,
+      "detail": "1F:08:41:61:A4:4B:B6:D9\u2026 (reference.json ark_sha256)"
+    },
+    {
+      "check": "ARK self-signed",
+      "ok": true,
+      "detail": "CN=ARK-Turin"
+    },
+    {
+      "check": "ASK signed by ARK",
+      "ok": true,
+      "detail": "CN=SEV-Turin"
+    },
+    {
+      "check": "VCEK signed by ASK",
+      "ok": true,
+      "detail": "CN=SEV-VCEK"
+    },
+    {
+      "check": "certificates in validity",
+      "ok": true,
+      "detail": "notBefore <= now <= notAfter"
+    },
+    {
+      "check": "VCEK TCB == reported TCB",
+      "ok": true,
+      "detail": "fmc=1 bl=1 tee=1 snp=4 ucode=82"
+    },
+    {
+      "check": "VCEK hwID == chip ID",
+      "ok": true,
+      "detail": "report d33669b55329ddc4 / cert d33669b55329ddc4"
+    },
+    {
+      "check": "report signed by VCEK",
+      "ok": true,
+      "detail": "ECDSA P-384 / SHA-384 over bytes 0x000-0x29F"
+    },
+    {
+      "check": "report version >= 3",
+      "ok": true,
+      "detail": "version 5 (Turin needs v3+)"
+    },
+    {
+      "check": "signature algorithm",
+      "ok": true,
+      "detail": "1 (1 = ECDSA P-384 SHA-384)"
+    },
+    {
+      "check": "VMPL == 0 (made by the SVSM)",
+      "ok": true,
+      "detail": "VMPL 0"
+    },
+    {
+      "check": "policy: debug off",
+      "ok": true,
+      "detail": "policy 0x30000"
+    },
+    {
+      "check": "policy: no migration agent",
+      "ok": true,
+      "detail": "MIGRATE_MA=0"
+    },
+    {
+      "check": "measurement allowed",
+      "ok": true,
+      "detail": "9b132a548f4a634ca351d0c8\u2026"
+    },
+    {
+      "check": "TCB >= minimum",
+      "ok": true,
+      "detail": "fmc>=1, bl>=1, tee>=1, snp>=4, ucode>=82"
+    },
+    {
+      "check": "chip ID allow-listed",
+      "ok": true,
+      "detail": "d33669b55329ddc4"
+    },
+    {
+      "check": "nonce is 64 bytes",
+      "ok": true,
+      "detail": "64 bytes (chosen by the verifier)"
+    },
+    {
+      "check": "REPORT_DATA == sha512(n||m)",
+      "ok": true,
+      "detail": "binds this manifest to this report, and the report to our nonce"
+    },
+    {
+      "check": "manifest well-formed",
+      "ok": true,
+      "detail": "2 entries: vTPM, UEFI vars"
+    },
+    {
+      "check": "vTPM entry present",
+      "ok": true,
+      "detail": "314 bytes"
+    },
+    {
+      "check": "manifest EK == Keylime's EK",
+      "ok": true,
+      "detail": "sha256 b8030446e536eb3b\u2026 (314 bytes)"
+    }
+  ],
+  "measurement": "9b132a548f4a634ca351d0c86eb8d63977719da3454614199abf6ccebae8719b5f9cd9656a5eb9125d340dec5f21ac3d",
+  "chip_id": "d33669b55329ddc4",
+  "tcb": {
+    "fmc": 1,
+    "bl": 1,
+    "tee": 1,
+    "snp": 4,
+    "spl5": 0,
+    "spl6": 0,
+    "spl7": 0,
+    "ucode": 82
+  }
+}

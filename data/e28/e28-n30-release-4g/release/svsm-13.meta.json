@@ -1,0 +1,33 @@
+{
+  "cmd": [
+    "/home/wout/svsm_test/launch-vm.sh"
+  ],
+  "start_epoch": 1796810601.9978793,
+  "qemu_exec_epoch": 1796810604.0630882,
+  "login": 1796810626.619527,
+  "guest_block": [
+    "STATE running",
+    "VMPL SNP running at VMPL2",
+    "MGR FirmwareTimestampMonotonic=0 LoaderTimestampMonotonic=0 InitRDTimestampMonotonic=2436258 UserspaceTimestampMonotonic=4664095 FinishTimestampMonotonic=12782125",
+    "UNIT Id=tpm2.target InactiveExitTimestampMonotonic=6359597 ActiveEnterTimestampMonotonic=6359597",
+    "UNIT Id=sysinit.target InactiveExitTimestampMonotonic=6784864 ActiveEnterTimestampMonotonic=6784864",
+    "UNIT Id=basic.target InactiveExitTimestampMonotonic=6880632 ActiveEnterTimestampMonotonic=6880632",
+    "UNIT Id=svsm-verifier-config.service InactiveExitTimestampMonotonic=6951240 ActiveEnterTimestampMonotonic=7021289 Result=success",
+    "UNIT Id=keylime-push-agent.service InactiveExitTimestampMonotonic=7025251 ActiveEnterTimestampMonotonic=7025251 Result=success",
+    "UNIT Id=svsm-evidence.service InactiveExitTimestampMonotonic=7029758 ActiveEnterTimestampMonotonic=7029758 Result=success",
+    "UNIT Id=svsm-sysext.service InactiveExitTimestampMonotonic=6947688 ActiveEnterTimestampMonotonic=12781677 Result=success",
+    "UNIT Id=serial-getty@ttyS0.service InactiveExitTimestampMonotonic=7103863 ActiveEnterTimestampMonotonic=7103863 Result=success",
+    "UNIT Id=multi-user.target InactiveExitTimestampMonotonic=12781990 ActiveEnterTimestampMonotonic=12781990",
+    "SA Startup finished in 2.436s (kernel) + 2.227s (initrd) + 8.118s (userspace) = 12.782s ",
+    "SA graphical.target reached after 8.117s in userspace."
+  ],
+  "end_reason": "guest block done",
+  "debugcon": {
+    "opened_epoch": 1796810604.1125472,
+    "bytes": 0,
+    "error": null
+  },
+  "end_epoch": 1796810631.2028925,
+  "exit_status": 0,
+  "console_bytes": 88594
+}

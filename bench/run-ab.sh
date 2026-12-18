@@ -1,12 +1,7 @@
 #!/bin/bash
-# run-ab.sh -- E28 follow-up (2026-12-09): debug vs release OVMF on the current image, interleaved.
-# Per round, for each VARIANT (default "debug release"): plain, nosvsm, svsm.
-# ATTEST=0 (default): boot timing only (no gate, no key; guest block right after login).
-# ATTEST=1: the svsm boots go through the full chain like run-series.sh (agent deleted first,
-#   attest-auto.sh runs the gate at registration, the guest waits until svsm-sysext is done).
-#   Needs the verifier, registrar and KBS running, svsm-attestd stopped, and the launch measurement
-#   of every IGVM used in svsm-check/reference.json.
-# Output: $OUT/<variant>/<label>-NN.*  ->  analyse.py on each folder.
+# run-ab.sh: E28, debug vs release OVMF interleaved: per round and VARIANT (default "debug release") plain, nosvsm, svsm.
+# ATTEST=1: svsm boots run the full chain (needs verifier, registrar, KBS, svsm-attestd stopped, and every IGVM's
+# launch measurement in svsm-check/reference.json). Output: $OUT/<variant>/<label>-NN.*, then analyse.py per folder.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SVSM_TEST="${SVSM_TEST:-$(dirname "$HERE")}"
@@ -38,7 +33,7 @@ boot() {   # boot VARIANT LABEL INDEX
     echo "== $v $c boot $i $(date -u +%T)" | tee -a "$OUT/series.log"
     sudo -v || exit 2
     case $c in
-        svsm)   launch="$SVSM_TEST/launch-vm.sh"
+        svsm)   launch="$SVSM_TEST/scripts/launch-vm.sh"
                 keylime_tenant -c delete -u "$U" >/dev/null 2>&1; keylime_tenant -c regdelete -u "$U" >/dev/null 2>&1
                 if [[ $ATTEST == 1 ]]; then "$HERE/attest-auto.sh" "$P.attest.log" & ap=$!; wait=$GUEST_WAIT; fi ;;
         nosvsm) launch="$HERE/launch-vm-nosvsm.sh" ;;

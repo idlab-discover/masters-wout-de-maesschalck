@@ -1,0 +1,9 @@
+{
+  "time_utc": "2026-12-09T10:12:21Z",
+  "client": "127.0.0.1",
+  "agent_uuid": "d432fbb3-d2f1-4a97-9ef7-75bd81c00000",
+  "nonce_sha256": "060827c98df3c3ee",
+  "pk_sha256": "4af579c803de8fa1",
+  "result": "REFUSED",
+  "reason": "Keylime attestation_status is 'PENDING', not 'PASS'"
+}

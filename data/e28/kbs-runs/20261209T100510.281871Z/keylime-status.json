@@ -1,0 +1,37 @@
+{
+  "operational_state": 3,
+  "v": null,
+  "ip": null,
+  "port": null,
+  "tpm_policy": "{\"4\": [\"17503085f08cf987bfa22845dfe9207ec5a3d1ab7fc325ac2b252e544d5ca6fc\"], \"12\": [\"73429048c0eec39c36da1c8b36212bc0a5d77c5a849e8e2e60d92468cd057fb3\"], \"mask\": \"0x1010\"}",
+  "meta_data": "{}",
+  "has_mb_refstate": 0,
+  "has_runtime_policy": 0,
+  "accept_tpm_hash_algs": [
+    "sha512",
+    "sha384",
+    "sha256"
+  ],
+  "accept_tpm_encryption_algs": [
+    "ecc",
+    "rsa"
+  ],
+  "accept_tpm_signing_algs": [
+    "ecschnorr",
+    "rsassa"
+  ],
+  "hash_alg": "",
+  "enc_alg": "",
+  "sign_alg": "",
+  "verifier_id": "default",
+  "verifier_ip": "127.0.0.1",
+  "verifier_port": 8881,
+  "severity_level": null,
+  "last_event_id": null,
+  "attestation_count": 1,
+  "last_received_quote": 1796810710,
+  "last_successful_attestation": 1796810710,
+  "attestation_status": "PASS",
+  "attestation_period": "2s",
+  "maximum_attestation_interval": "10s"
+}

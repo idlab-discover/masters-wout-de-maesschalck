@@ -1,0 +1,9 @@
+{
+  "time_utc": "2026-12-09T10:03:40Z",
+  "client": "127.0.0.1",
+  "agent_uuid": "d432fbb3-d2f1-4a97-9ef7-75bd81c00000",
+  "nonce_sha256": "95e52e71b6f4e5d4",
+  "pk_sha256": "e8265baee006c41a",
+  "result": "REFUSED",
+  "reason": "verifier answered HTTP 404 for this agent (not enrolled?)"
+}

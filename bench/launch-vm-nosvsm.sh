@@ -1,28 +1,12 @@
 #!/bin/bash
-# =============================================================================
-# launch-vm-nosvsm.sh -- E27 BASELINE ONLY: the same guest as launch-vm.sh, as a plain
-# SEV-SNP guest WITHOUT COCONUT-SVSM (so: no vTPM, no measured boot, guest at VMPL0).
-#
-# What is the same as launch-vm.sh: the QEMU binary, -cpu, memory backend and size, vCPUs,
-# the SNP policy (0x30000, which the IGVM file sets for the SVSM launch), the three disks,
-# virtio, slirp, the debug port and the serial console. And the firmware: OVMF_FD must be the
-# OVMF.fd that was packed into coconut-qemu.igvm, so the only difference is the SVSM layer.
-# What differs: -bios OVMF_FD instead of igvm-cfg, no device-plane=2 (one plane: the guest runs
-# at VMPL0), and the ESP (esp-nosvsm.img = esp-verity.img + an add-on with systemd.tpm2_wait=0,
-# make-nosvsm-esp.sh; without it the guest waits for a TPM that does not exist).
-#
-# This launch cannot be attested by our chain: there is no vTPM, the agent is skipped and the
-# KBS never releases the key. It exists only to measure what the SVSM costs at boot.
-#
-# Usage:   OVMF_FD=/path/to/OVMF.fd launch-vm-nosvsm.sh
-# Settings: OVMF_FD (required), NOSVSM_ESP, QEMU, IGVM_LIBDIR, MEM, SMP (as launch-vm.sh; no host port
-#           forwarded into the guest since 2026-12-04)
-# =============================================================================
+# launch-vm-nosvsm.sh: E28 baseline only. The guest of launch-vm.sh as a SEV-SNP guest without COCONUT-SVSM
+# (-bios OVMF_FD, VMPL0, no vTPM; ESP from make-nosvsm-esp.sh). Cannot be attested.
+# Usage: OVMF_FD=/path/to/OVMF.fd launch-vm-nosvsm.sh   Settings: OVMF_FD NOSVSM_ESP QEMU IGVM_LIBDIR MEM SMP
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SVSM_TEST="${SVSM_TEST:-$(dirname "$HERE")}"
 # shellcheck source=/dev/null
-. "$SVSM_TEST/common.sh"
+. "$SVSM_TEST/scripts/common.sh"
 
 QEMU="${QEMU:-$HOME/bin/qemu-svsm-v71/bin/qemu-system-x86_64}"
 IGVM_LIBDIR="${IGVM_LIBDIR:-$HOME/igvminst/lib/x86_64-linux-gnu}"

@@ -1,25 +1,13 @@
 #!/usr/bin/env python3
-"""analyse.py -- E27: turn the logs of run-series.sh into per-boot phase times and a summary.
+"""analyse.py: E28, turn the per-boot logs of run-series.sh / run-ab.sh into phase times and statistics.
 
-    python3 analyse.py ~/svsm_test/logs/e27-2026-11-22 [--skip-first] [--kbs-runs DIR]
+    python3 analyse.py FOLDER [--skip-first] [--kbs-runs DIR] [--gate-runs DIR]
 
-Reads <label>-NN.console.tsv / .debugcon.tsv / .meta.json / .attest.log, the gate's run folder
-named in the attest log, and the KBS's per-request folders (default ~/svsm_test/svsm-check/kbs-runs)
-whose time falls inside the boot. Writes into the same folder:
-
-    phases.csv      one row per boot, every metric in seconds (the raw data for your own analysis)
-    stats.csv       one row per (label, metric): n, mean, sd, sem, 95% CI of the mean, median, q1, q3,
-                    min, max (long format: easy for pandas, R, pgfplots)
-    comparison.csv  per metric and pair of labels: difference of the means with its standard error and
-                    a Welch 95% CI, and the difference of the medians
-    summary.md      the same as readable tables
-
-sd = sample standard deviation (n-1); sem = sd/sqrt(n); CI = mean +- t(0.975, n-1) * sem.
-Quartiles: statistics.quantiles(method="inclusive").
-
-Time zero of a boot is the moment qemu-stamp.sh exec'd QEMU (@@QEMU_EXEC). Where a metric's marker
-is missing from a log, the cell stays empty and the marker is listed in phases.csv's "missing" column.
-How each metric is defined: METRICS below and analyse_boot(). Standard library only.
+Reads <label>-NN.console.tsv / .debugcon.tsv / .meta.json / .attest.log, the gate's run folder named in the
+attest log and the KBS's request folders that fall inside the boot (gate and KBS steps are timed from the
+modification times of their files). Writes phases.csv (one row per boot), stats.csv (n, mean, sd, sem, 95 % CI,
+median, quartiles, min, max), comparison.csv (differences of the means with a Welch 95 % CI) and summary.md.
+Time zero is QEMU's exec (@@QEMU_EXEC from qemu-stamp.sh). Standard library only.
 """
 import argparse
 import csv
@@ -71,6 +59,7 @@ METRICS = [
 ]
 
 
+# Read a console.tsv: list of (host time, line).
 def read_tsv(path):
     out = []
     if not path.exists():
@@ -84,6 +73,7 @@ def read_tsv(path):
     return out
 
 
+# First line matching the pattern (optionally after a time): (time, match), or (None, None).
 def first(lines, pattern, after=None):
     rx = re.compile(pattern)
     for t, text in lines:
@@ -92,6 +82,7 @@ def first(lines, pattern, after=None):
     return None, None
 
 
+# printk timestamp of the first line matching the pattern.
 def printk_ts(lines, pattern):
     rx = re.compile(pattern)
     for t, text in lines:
@@ -101,6 +92,7 @@ def printk_ts(lines, pattern):
     return None, None
 
 
+# Modification time of a file, or None.
 def mtime(p):
     try:
         return os.stat(p).st_mtime
@@ -108,6 +100,7 @@ def mtime(p):
         return None
 
 
+# Epoch of a KBS run folder from its name (UTC).
 def kbs_dir_epoch(name):
     try:
         return datetime.datetime.strptime(name, "%Y%m%dT%H%M%S.%fZ").replace(
@@ -116,15 +109,18 @@ def kbs_dir_epoch(name):
         return None
 
 
+# Parse 'key=value key=value' into a dict.
 def parse_kv(s):
     return dict(kv.split("=", 1) for kv in s.split() if "=" in kv)
 
 
+# a - b, or None if either is missing.
 def sub(a, b):
     return None if a is None or b is None else a - b
 
 
-def analyse_boot(prefix: Path, kbs_runs: Path):
+# All metrics of one boot, from its logs and the gate and KBS run folders.
+def analyse_boot(prefix: Path, kbs_runs: Path, gate_runs: Path = None):
     meta = json.loads(prefix.with_suffix(".meta.json").read_text()) if prefix.with_suffix(".meta.json").exists() else {}
     con = read_tsv(Path(str(prefix) + ".console.tsv"))
     dbg = read_tsv(Path(str(prefix) + ".debugcon.tsv"))
@@ -135,6 +131,7 @@ def analyse_boot(prefix: Path, kbs_runs: Path):
     con = [(t, x) for t, x in con if t >= t0 - 0.01]
     dbg = [(t, x) for t, x in dbg if t >= t0 - 0.01]
 
+    # Record a missing marker.
     def need(name, v):
         if v is None:
             missing.append(name)
@@ -152,12 +149,8 @@ def analyse_boot(prefix: Path, kbs_runs: Path):
     m["svsm_init"] = sub(t_fwl, t_svsm)
     t_dbg0 = dbg[0][0] if dbg else None
     m["fw_first_debug"] = sub(t_dbg0, t0)
-    # kernel entry on the host clock: a printk line arrives at (entry + its timestamp + output delay),
-    # so the smallest (arrival - timestamp) over all printk lines is the best estimate of the entry.
-    # Only lines from the first seconds are used: if the guest clock runs at a slightly different rate
-    # than the host's, late lines would bias the estimate. The rate itself is measured from the lower
-    # envelope of (arrival - timestamp) early vs late (seen 2026-11-21: the guest's own times did not
-    # line up with the host's).
+    # Kernel entry on the host clock: the smallest (arrival - printk time) over the early lines; the guest clock rate
+    # is measured from early vs late lines, because the guest's clock drifts against the host's.
     pk = [(float(PRINTK.match(x).group(1)), t) for t, x in con if PRINTK.match(x)]
     early = [t - ts for ts, t in pk if ts <= 5.0]
     t_kernel = min(early) if early else (min(t - ts for ts, t in pk) if pk else None)
@@ -199,6 +192,7 @@ def analyse_boot(prefix: Path, kbs_runs: Path):
             if "Id" in kv:
                 units[kv["Id"]] = kv
 
+    # systemd timestamp in seconds, or None.
     def us(d, k):
         try:
             v = int(d.get(k, "0"))
@@ -209,11 +203,10 @@ def analyse_boot(prefix: Path, kbs_runs: Path):
     g_initrd, g_user, g_fin = us(mgr, "InitRDTimestampMonotonic"), us(mgr, "UserspaceTimestampMonotonic"), us(mgr, "FinishTimestampMonotonic")
     m["g_initrd"] = sub(g_user, g_initrd)
     m["g_userspace_finish"] = sub(g_fin, g_user)
-    # systemd's CLOCK_MONOTONIC and the printk clock do not start at the same instant (seen 2026-11-21:
-    # InitRD 2.47 s vs 'Run /init' 2.97 s). Both mark the start of the initrd, so their difference is
-    # the offset that turns a systemd timestamp into printk time (and with the rate into host time).
+    # systemd's monotonic clock and printk start at different moments; both mark the initrd start, so that gives the offset.
     off = (ts_init - g_initrd) if (ts_init is not None and g_initrd) else None
     m["mono_offset"] = off
+    # Guest monotonic time to host time.
     def host_of(mono):
         if mono is None or t_kernel is None:
             return None
@@ -241,6 +234,8 @@ def analyse_boot(prefix: Path, kbs_runs: Path):
         m["registered"] = sub(t_reg, t0)
         m["gate_start_delay"] = sub(t_gs, t_reg)
         run = Path(" ".join(ev["gate_run"][1])) if "gate_run" in ev and ev["gate_run"][1] else None
+        if run and gate_runs and not run.is_dir():           # data copied elsewhere: look up the run folder by name
+            run = gate_runs / run.name
         t_enr = None
         if run and run.is_dir():
             t_n, t_e, t_r, t_g = (mtime(run / f) for f in ("nonce.bin", "evidence.tgz", "result.json", "gate.log"))
@@ -283,10 +278,7 @@ def analyse_boot(prefix: Path, kbs_runs: Path):
             m["enrolled_to_release"] = sub(td, t_enr)
         else:
             missing.append("KBS RELEASED request")
-        # Prefer what the host saw on the console (no guest clock involved): systemd's status line when the
-        # unit finished, and the kernel line of the LUKS container's ext4 being mounted (just after unlock).
-        # The guest-clock conversion (host_of) is kept as a cross-check: on 2026-11-21 it put "merged"
-        # 0.3 s BEFORE the KBS's decision in the tuned runs, so it carries an error of a few tenths.
+        # Prefer host-seen console lines over the converted guest clock (which was off by a few tenths on 2026-11-21).
         t_fin_con, _ = first(con, r"Finished.*svsm-sysext")
         t_ext4_con, _ = first(con, r"EXT4-fs \(dm-[0-9]+\)")
         t_merged_guest = host_of(g_sysext_done)
@@ -311,6 +303,7 @@ _T975 = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 
 _T975_MORE = [(40, 2.021), (60, 2.000), (120, 1.980)]
 
 
+# Student t quantile (0.975) for the 95 % confidence interval.
 def t975(df: float) -> float:
     k = int(df)                       # rounding df down gives a slightly wider (conservative) interval
     if k < 1:
@@ -323,6 +316,7 @@ def t975(df: float) -> float:
     return 1.960
 
 
+# n, mean, sd, sem, 95 % CI of the mean, median, quartiles, min and max.
 def describe(vals):
     n = len(vals)
     mean = statistics.fmean(vals)
@@ -353,14 +347,17 @@ def compare(sa, sb):
     return d
 
 
+# Format a value for the CSV files.
 def fmt(v):
     return "" if v is None else (f"{v:.4f}" if isinstance(v, float) else str(v))
 
 
+# Analyse every boot in the folder and write the four output files.
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("folder", type=Path)
     ap.add_argument("--kbs-runs", type=Path, default=Path.home() / "svsm_test" / "svsm-check" / "kbs-runs")
+    ap.add_argument("--gate-runs", type=Path, default=None, help="folder holding the gate run folders, if not at the path in the attest logs")
     ap.add_argument("--skip-first", action="store_true", help="drop boot 01 of every label (cold caches)")
     a = ap.parse_args()
 
@@ -370,7 +367,7 @@ def main() -> int:
         label, _, idx = prefix.name.rpartition("-")
         if a.skip_first and idx == "01":
             continue
-        m, _ = analyse_boot(prefix, a.kbs_runs)
+        m, _ = analyse_boot(prefix, a.kbs_runs, a.gate_runs)
         m.update(label=label, boot=idx)
         rows.append(m)
     if not rows:

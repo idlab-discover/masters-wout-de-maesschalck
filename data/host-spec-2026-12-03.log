@@ -1,0 +1,37 @@
+== date
+2026-12-03T16:43:43+00:00
+== cpu
+CPU(s):                                  32
+Model name:                              AMD EPYC 9135 16-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      16
+Socket(s):                               1
+NUMA node(s):                            4
+== microcode
+microcode	: 0xb002152
+== SNP in kernel log
+[    0.000000] SEV-SNP: RMP table physical range [0x0000007fcb900000 - 0x000000804befffff]
+[    0.003467] SEV-SNP: Reserving start/end of RMP table on a 2MB boundary [0x0000007fcb800000]
+[    0.003470] SEV-SNP: Reserving start/end of RMP table on a 2MB boundary [0x000000804be00000]
+[    1.053720] AMD-Vi: IOMMU SNP support enabled.
+[    1.060493] AMD-Vi: Extended features (0xa5bf732fa2295afe, 0x53d): PPR X2APIC NX GT [5] IA GA PC GA_vAPIC SNP
+[   11.650709] ccp 0000:ad:00.5: SEV-SNP API:1.58 build:0
+[   11.757277] kvm_amd: SEV-SNP enabled (ASIDs 1 - 96), VMPL Levels 4
+[795188.190378] kvm_amd: SEV: Failure locking 667680 pages.
+[795219.984745] kvm_amd: SEV: Failure locking 953806 pages.
+[795284.753139] kvm_amd: SEV: Failure locking 925721 pages.
+== kvm_amd sev_snp
+Y
+== bios
+3.7
+AS -1015CS-TNR-EU
+== memory
+               total        used        free      shared  buff/cache   available
+Mem:           501Gi       8.7Gi       453Gi        16Mi        44Gi       492Gi
+Swap:          8.0Gi          0B       8.0Gi
+== host
+Ubuntu 25.04
+7.1.0-svsm+
+== load now
+ 16:43:47 up 55 days,  2:29,  3 users,  load average: 0.02, 0.02, 0.00
+wout     sshd pts/0   2026-12-03 16:43 (192.168.124.249)

@@ -1,0 +1,1064 @@
+1796806825.922116	
+1796806825.922116	==> Launching the SEV-SNP guest on COCONUT-SVSM (verity root)
+1796806825.924632	Host KVM_CAP_PLANES: 249  (QEMU svsm-v7.1 expects 249)
+1796806825.963658	Network: user-mode (slirp), outbound only: no host port is forwarded into the guest (use the serial console)
+1796806825.963658	
+1796806825.965559	Disks: vda = esp-verity.img (UKI, boots first), vdb = rootfs.img (read-only verity root, found by roothash), vdc = extensions
+1796806825.966749	Root hash: c1ed77d79736bdcaa27393e08e156c7aee099420cadab230adf7df8eccfca099
+1796806825.966786	In the guest:
+1796806825.966786	  (automatic at boot: keylime-push-agent, svsm-evidence, svsm-sysext)
+1796806825.966786	  systemctl status keylime-push-agent svsm-evidence svsm-sysext --no-pager ; hello-ext
+1796806825.966786	  systemctl status systemd-pcrphase-initrd systemd-pcrmachine --no-pager
+1796806825.966813	  tpm2_pcrread sha256:0,1,2,3,4,5,6,7,11,15 ; snpguest --version
+1796806825.966813	  findmnt / /sysroot ; dmsetup table root ; veritysetup status root ; cat /proc/cmdline
+1796806825.966832	Exit QEMU: Ctrl-A then x.   SVSM/OVMF debug output also goes to /home/wout/svsm_test/svsm-guest/ovmf-debug.log
+1796806827.979177	@@QEMU_EXEC 1796806827.978975340
+1796806828.028493	qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rdseed [bit 18]
+1796806828.028887	qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rdseed [bit 18]
+1796806828.029300	qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rdseed [bit 18]
+1796806828.029596	qemu-system-x86_64: warning: host doesn't support requested feature: CPUID[eax=07h,ecx=00h].EBX.rdseed [bit 18]
+1796806831.184435	[SVSM] COCONUT Secure Virtual Machine Service Module Version 2026.08-devel
+1796806831.186055	[SVSM] CPU vendor: AMD
+1796806831.186535	[SVSM] Order-00: total pages:    45 free pages:     0
+1796806831.187704	[SVSM] Order-01: total pages:     0 free pages:     0
+1796806831.188878	[SVSM] Order-02: total pages:     1 free pages:     1
+1796806831.190060	[SVSM] Order-03: total pages:     0 free pages:     0
+1796806831.191230	[SVSM] Order-04: total pages:     0 free pages:     0
+1796806831.192400	[SVSM] Order-05: total pages:    98 free pages:    98
+1796806831.193568	[SVSM] Total memory: 12740KiB free memory: 12560KiB
+1796806831.194702	[SVSM] Boot stack @ [0xffffff80002e7000-0xffffff80002ef000]
+1796806831.196018	[SVSM] Kernel shadow stacks not supported
+1796806831.197198	[SVSM] Guest Memory Regions:
+1796806831.197850	[SVSM]   [0x0000000000000000-0x0000000008000000]
+1796806831.198963	[SVSM]   [0x0000000009000000-0x0000000080000000]
+1796806831.200068	[SVSM]   [0x0000000100000000-0x0000000180000000]
+1796806831.201175	[SVSM] Unpacking FS archive...
+1796806831.201895	[SVSM]   Unpacked init
+1796806831.202418	[SVSM] Unpacking done
+1796806831.202923	[SVSM] Ignoring MADT entry with type 1
+1796806831.203799	[SVSM] Ignoring MADT entry with type 2
+1796806831.204679	[SVSM] Ignoring MADT entry with type 2
+1796806831.205556	[SVSM] Ignoring MADT entry with type 2
+1796806831.206442	[SVSM] Ignoring MADT entry with type 2
+1796806831.207330	[SVSM] Ignoring MADT entry with type 2
+1796806831.208221	[SVSM] Ignoring MADT entry with type 4
+1796806831.209087	[SVSM] Launching AP 1 with APIC-ID 1
+1796806831.210245	[SVSM] CPU 1 is online
+1796806831.210926	[SVSM] Launching AP 2 with APIC-ID 2
+1796806831.212024	[SVSM] CPU 2 is online
+1796806831.212740	[SVSM] Launching AP 3 with APIC-ID 3
+1796806831.213867	[SVSM] CPU 3 is online
+1796806831.214614	[SVSM] Invalidating boot region [0x0000000000010000-0x000000000001d000]
+1796806831.216321	[SVSM] Invalidating boot region [0x0000000000800000-0x0000000000804000]
+1796806831.217996	[SVSM] FW Meta Data
+1796806831.218441	[SVSM]   CPUID Page   : 0x0080e000
+1796806831.219242	[SVSM]   Secrets Page : 0x0080d000
+1796806831.220045	[SVSM]   CAA Page     : 0x0080f000
+1796806831.220825	[SVSM]   Pre-Validated Region [0x0000000000800000-0x0000000000809000]
+1796806831.222418	[SVSM]   Pre-Validated Region [0x000000000080a000-0x000000000080d000]
+1796806831.224026	[SVSM]   Pre-Validated Region [0x0000000000810000-0x0000000000830000]
+1796806831.225592	[SVSM] Validating 0x0000000000800000-0x0000000000809000
+1796806831.226912	[SVSM] Validating 0x000000000080a000-0x0000000000830000
+1796806831.228325	[SVSM] Filling guest IGVM memory map at 0x0000000000812000 size 0x00000000000000c0
+1796806831.230223	[SVSM] Firmware region 0 at [0x00000000ffc00000-0x0000000100000000]
+1796806831.233809	[SVSM] Firmware region 1 at [0x0000000000812000-0x00000000008120c0]
+1796806831.235389	[SVSM] VTPM: manufacturing new NV state
+1796806831.236411	[SVSM] VTPM: TPM 2.0 Reference Implementation initialized
+1796806831.237746	[SVSM] [CPU 0] Virtual memory pages used: 0 * 4K, 0 * 2M
+1796806831.239078	[SVSM] VMSA PA: 0x8f4a000
+1796806831.239646	[SVSM] Launching Firmware
+1796806831.240376	[init] COCONUT-SVSM init process starting
+1796806831.241361	[init] Terminating task init, exit_code 0
+1796806831.242344	[request-loop on CPU 0] Launching request-processing task on CPU 0
+1796806831.244049	[request-loop on CPU 0] Launching request-processing task on CPU 1
+1796806831.246073	[request-loop on CPU 0] Launching request-processing task on CPU 2
+1796806831.248393	[request-loop on CPU 0] Launching request-processing task on CPU 3
+1796806833.176733	[=3h
+1796806833.937056	BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+1796806834.471740	BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+1796806837.318819	[    0.000000] Linux version 7.0.0-34-generic (buildd@lcy02-amd64-082) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #34-Ubuntu SMP PREEMPT_DYNAMIC Wed Sep  2 14:29:37 UTC 2026 (Ubuntu 7.0.0-34.34-generic 7.0.14)
+1796806837.328768	[    0.000000] Command line: console=ttyS0 ro root=/dev/mapper/root systemd.volatile=overlay systemd.tpm2_wait=1 roothash=c1ed77d79736bdcaa27393e08e156c7aee099420cadab230adf7df8eccfca099 svsm.sysext_roothash=a9412c418faf068d763784f4eda9cc11de115515d2386a61eece95640161f3f2 svsm.kbs_url=http://10.0.2.2:8767 svsm.verifier_url=https://cc-education1:8881 svsm.registrar=10.0.2.2:8890 svsm.evidence_url=http://10.0.2.2:8765
+1796806837.344693	[    0.000000] KERNEL supported cpus:
+1796806837.346243	[    0.000000]   Intel GenuineIntel
+1796806837.347693	[    0.000000]   AMD AuthenticAMD
+1796806837.349079	[    0.000000]   Hygon HygonGenuine
+1796806837.350531	[    0.000000]   Centaur CentaurHauls
+1796806837.352060	[    0.000000]   zhaoxin   Shanghai  
+1796806837.353584	[    0.000000] BIOS-provided physical RAM map:
+1796806837.355452	[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff]  System RAM
+1796806837.358634	[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000fffff]
+1796806837.361374	[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000000080cfff]  System RAM
+1796806837.364560	[    0.000000] BIOS-e820: [mem 0x000000000080d000-0x000000000080ffff]  device reserved
+1796806837.367981	[    0.000000] BIOS-e820: [mem 0x0000000000810000-0x0000000000811fff]  System RAM
+1796806837.371170	[    0.000000] BIOS-e820: [mem 0x0000000000812000-0x0000000000812fff]  device reserved
+1796806837.374533	[    0.000000] BIOS-e820: [mem 0x0000000000813000-0x00000000070ecfff]  System RAM
+1796806837.377731	[    0.000000] BIOS-e820: [mem 0x00000000070ed000-0x000000000736cfff]  device reserved
+1796806837.381102	[    0.000000] BIOS-e820: [mem 0x000000000736d000-0x000000000737efff]  ACPI data
+1796806837.384247	[    0.000000] BIOS-e820: [mem 0x000000000737f000-0x00000000073fefff]  ACPI NVS
+1796806837.387374	[    0.000000] BIOS-e820: [mem 0x00000000073ff000-0x0000000007b21fff]  System RAM
+1796806837.390562	[    0.000000] BIOS-e820: [mem 0x0000000007b22000-0x0000000007b27fff]  device reserved
+1796806837.393934	[    0.000000] BIOS-e820: [mem 0x0000000007b28000-0x0000000007b6efff]  System RAM
+1796806837.397134	[    0.000000] BIOS-e820: [mem 0x0000000007b6f000-0x0000000007bf2fff]  device reserved
+1796806837.400495	[    0.000000] BIOS-e820: [mem 0x0000000007bf3000-0x0000000007bf7fff]  System RAM
+1796806837.403690	[    0.000000] BIOS-e820: [mem 0x0000000007bf8000-0x0000000007bfffff]  device reserved
+1796806837.407060	[    0.000000] BIOS-e820: [mem 0x0000000007c00000-0x0000000007ffdfff]  System RAM
+1796806837.410244	[    0.000000] BIOS-e820: [mem 0x0000000007ffe000-0x0000000007ffffff]  device reserved
+1796806837.413620	[    0.000000] BIOS-e820: [gap 0x0000000008000000-0x0000000008ffffff]
+1796806837.416354	[    0.000000] BIOS-e820: [mem 0x0000000009000000-0x000000007fffffff]  System RAM
+1796806837.419548	[    0.000000] BIOS-e820: [gap 0x0000000080000000-0x00000000dfffffff]
+1796806837.422282	[    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000efffffff]  device reserved
+1796806837.425660	[    0.000000] BIOS-e820: [gap 0x00000000f0000000-0x00000000ffffffff]
+1796806837.428398	[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x000000017fffffff]  System RAM
+1796806837.431620	[    0.000000] NX (Execute Disable) protection: active
+1796806837.433795	[    0.000000] APIC: Static calls initialized
+1796806837.435641	[    0.000000] efi: EFI v2.7 by EDK II
+1796806837.437209	[    0.000000] efi: TPMFinalLog=0x73f7000 SMBIOS=0x713a000 ACPI=0x737d000 ACPI 2.0=0x737d014 MEMATTR=0x53b7018 INITRD=0x53b6e98 RNG=0x737ef18 TPMEventLog=0x7372018 Unaccepted=0x737eb18 
+1796806837.444312	[    0.000000] random: crng init done
+1796806837.445845	[    0.000000] SMBIOS 2.8 present.
+1796806837.447264	[    0.000000] DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS unknown 02/02/2022
+1796806837.450411	[    0.000000] DMI: Memory slots populated: 1/1
+1796806837.452338	[    0.000000] secureboot: Secure boot disabled
+1796806837.454233	[    0.000000] Hypervisor detected: KVM
+1796806837.455839	[    0.000000] last_pfn = 0x80000 max_arch_pfn = 0x400000000
+1796806837.458246	[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+1796806837.460562	[    0.000000] kvm-clock: using sched offset of 4559427466 cycles
+1796806837.463151	[    0.000003] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+1796806837.467765	[    0.000007] tsc: Detected 3649.998 MHz processor
+1796806837.469821	[    0.000019] last_pfn = 0x180000 max_arch_pfn = 0x400000000
+1796806837.472262	[    0.000022] MTRR map: 1 entries (0 fixed + 1 variable; max 2), built from 1 variable MTRRs
+1796806837.475893	[    0.000023] MTRRs set to read-only
+1796806837.477440	[    0.000024] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+1796806837.480485	[    0.000052] last_pfn = 0x80000 max_arch_pfn = 0x400000000
+1796806837.482872	[    0.000060] software IO TLB: SWIOTLB bounce buffer size adjusted to 244MB
+1796806837.485855	[    0.000073] Using GB pages for direct mapping
+1796806837.487795	[    0.002174] secureboot: Secure boot disabled
+1796806837.489710	[    0.002178] RAMDISK: [mem 0x70fbb000-0x754bcfff]
+1796806837.491767	[    0.002182] ACPI: Early table checksum verification disabled
+1796806837.494304	[    0.002191] ACPI: RSDP 0x000000000737D014 000024 (v02 BOCHS )
+1796806837.496857	[    0.002197] ACPI: XSDT 0x000000000737C0E8 00004C (v01 BOCHS  BXPC     00000001      01000013)
+1796806837.500585	[    0.002203] ACPI: FACP 0x0000000007378000 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+1796806837.504339	[    0.002208] ACPI: DSDT 0x0000000007379000 002202 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+1796806837.508133	[    0.002210] ACPI: FACS 0x00000000073D5000 000040
+1796806837.510190	[    0.002212] ACPI: APIC 0x0000000007377000 000090 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+1796806837.513896	[    0.002213] ACPI: HPET 0x0000000007376000 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+1796806837.517645	[    0.002215] ACPI: MCFG 0x0000000007375000 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+1796806837.521416	[    0.002217] ACPI: WAET 0x0000000007374000 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+1796806837.525172	[    0.002218] ACPI: Reserving FACP table memory at [mem 0x7378000-0x73780f3]
+1796806837.528246	[    0.002219] ACPI: Reserving DSDT table memory at [mem 0x7379000-0x737b201]
+1796806837.531275	[    0.002220] ACPI: Reserving FACS table memory at [mem 0x73d5000-0x73d503f]
+1796806837.534317	[    0.002220] ACPI: Reserving APIC table memory at [mem 0x7377000-0x737708f]
+1796806837.537320	[    0.002221] ACPI: Reserving HPET table memory at [mem 0x7376000-0x7376037]
+1796806837.540406	[    0.002221] ACPI: Reserving MCFG table memory at [mem 0x7375000-0x737503b]
+1796806837.543441	[    0.002221] ACPI: Reserving WAET table memory at [mem 0x7374000-0x7374027]
+1796806837.546430	[    0.003347] No NUMA configuration found
+1796806837.548150	[    0.003349] Faking a node at [mem 0x0000000000000000-0x000000017fffffff]
+1796806837.551161	[    0.003360] NODE_DATA(0) allocated [mem 0x17ffd5280-0x17fffffff]
+1796806837.553777	[    0.004991] ACPI: PM-Timer IO Port: 0x608
+1796806837.555584	[    0.005035] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+1796806837.558147	[    0.005204] IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+1796806837.561151	[    0.005210] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+1796806837.564003	[    0.005212] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+1796806837.566880	[    0.005213] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+1796806837.569853	[    0.005214] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+1796806837.572843	[    0.005214] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+1796806837.575860	[    0.005217] ACPI: Using ACPI (MADT) for SMP configuration information
+1796806837.578656	[    0.005218] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+1796806837.580935	[    0.005224] CPU topo: Max. logical packages:   1
+1796806837.583040	[    0.005225] CPU topo: Max. logical nodes:      1
+1796806837.585075	[    0.005225] CPU topo: Num. nodes per package:  1
+1796806837.587198	[    0.005227] CPU topo: Max. logical dies:       1
+1796806837.589246	[    0.005227] CPU topo: Max. dies per package:   1
+1796806837.591305	[    0.005229] CPU topo: Max. threads per core:   1
+1796806837.593370	[    0.005229] CPU topo: Num. cores per package:     4
+1796806837.595533	[    0.005230] CPU topo: Num. threads per package:   4
+1796806837.597711	[    0.005230] CPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs
+1796806837.600364	[    0.005250] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+1796806837.603485	[    0.005267] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+1796806837.606812	[    0.005268] PM: hibernation: Registered nosave memory: [mem 0x000a0000-0x000fffff]
+1796806837.610162	[    0.005269] PM: hibernation: Registered nosave memory: [mem 0x0080d000-0x0080ffff]
+1796806837.613438	[    0.005270] PM: hibernation: Registered nosave memory: [mem 0x00812000-0x00812fff]
+1796806837.616829	[    0.005271] PM: hibernation: Registered nosave memory: [mem 0x070ed000-0x073fefff]
+1796806837.620155	[    0.005272] PM: hibernation: Registered nosave memory: [mem 0x07b22000-0x07b27fff]
+1796806837.623502	[    0.005272] PM: hibernation: Registered nosave memory: [mem 0x07b6f000-0x07bf2fff]
+1796806837.626784	[    0.005273] PM: hibernation: Registered nosave memory: [mem 0x07bf8000-0x07bfffff]
+1796806837.630174	[    0.005274] PM: hibernation: Registered nosave memory: [mem 0x07ffe000-0x08ffffff]
+1796806837.633487	[    0.005274] PM: hibernation: Registered nosave memory: [mem 0x80000000-0xffffffff]
+1796806837.636824	[    0.005276] [gap 0x80000000-0xdfffffff] available for PCI devices
+1796806837.639588	[    0.005277] Booting paravirtualized kernel on KVM
+1796806837.641671	[    0.005279] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+1796806837.646259	[    0.051353] Zone ranges:
+1796806837.647365	[    0.051356]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+1796806837.650086	[    0.051359]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+1796806837.652811	[    0.051360]   Normal   [mem 0x0000000100000000-0x000000017fffffff]
+1796806837.655554	[    0.051361]   Device   empty
+1796806837.656880	[    0.051361] Movable zone start for each node
+1796806837.658831	[    0.051363] Early memory node ranges
+1796806837.660391	[    0.051363]   node   0: [mem 0x0000000000001000-0x000000000009ffff]
+1796806837.663194	[    0.051364]   node   0: [mem 0x0000000000100000-0x000000000080cfff]
+1796806837.665943	[    0.051365]   node   0: [mem 0x0000000000810000-0x0000000000811fff]
+1796806837.668705	[    0.051365]   node   0: [mem 0x0000000000813000-0x00000000070ecfff]
+1796806837.671475	[    0.051365]   node   0: [mem 0x000000000737e000-0x000000000737efff]
+1796806837.674257	[    0.051366]   node   0: [mem 0x00000000073ff000-0x0000000007b21fff]
+1796806837.677055	[    0.051366]   node   0: [mem 0x0000000007b28000-0x0000000007b6efff]
+1796806837.679864	[    0.051366]   node   0: [mem 0x0000000007bf3000-0x0000000007bf7fff]
+1796806837.682581	[    0.051367]   node   0: [mem 0x0000000007c00000-0x0000000007ffdfff]
+1796806837.685413	[    0.051367]   node   0: [mem 0x0000000009000000-0x000000007fffffff]
+1796806837.688146	[    0.051368]   node   0: [mem 0x0000000100000000-0x000000017fffffff]
+1796806837.690895	[    0.051369] Initmem setup node 0 [mem 0x0000000000001000-0x000000017fffffff]
+1796806837.693988	[    0.051375] On node 0, zone DMA: 1 pages in unavailable ranges
+1796806837.696650	[    0.051382] On node 0, zone DMA: 96 pages in unavailable ranges
+1796806837.699212	[    0.051383] On node 0, zone DMA: 3 pages in unavailable ranges
+1796806837.701788	[    0.051387] On node 0, zone DMA: 1 pages in unavailable ranges
+1796806837.704379	[    0.051436] On node 0, zone DMA32: 657 pages in unavailable ranges
+1796806837.707107	[    0.051441] On node 0, zone DMA32: 128 pages in unavailable ranges
+1796806837.709839	[    0.051442] On node 0, zone DMA32: 6 pages in unavailable ranges
+1796806837.712584	[    0.051443] On node 0, zone DMA32: 132 pages in unavailable ranges
+1796806837.715222	[    0.051446] On node 0, zone DMA32: 8 pages in unavailable ranges
+1796806837.717993	[    0.052553] On node 0, zone DMA32: 4098 pages in unavailable ranges
+1796806837.720651	[    0.053736] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+1796806837.724143	[    0.055382] percpu: Embedded 85 pages/cpu s225280 r8192 d114688 u524288
+1796806837.727073	[    0.056516] kvm-guest: PV spinlocks disabled, no host support
+1796806837.729540	[    0.056519] Kernel command line: console=ttyS0 ro root=/dev/mapper/root systemd.volatile=overlay systemd.tpm2_wait=1 roothash=c1ed77d79736bdcaa27393e08e156c7aee099420cadab230adf7df8eccfca099 svsm.sysext_roothash=a9412c418faf068d763784f4eda9cc11de115515d2386a61eece95640161f3f2 svsm.kbs_url=http://10.0.2.2:8767 svsm.verifier_url=https://cc-education1:8881 svsm.registrar=10.0.2.2:8890 svsm.evidence_url=http://10.0.2.2:8765
+1796806837.745754	[    0.056617] Unknown kernel command line parameters "roothash=c1ed77d79736bdcaa27393e08e156c7aee099420cadab230adf7df8eccfca099", will be passed to user space.
+1796806837.751932	[    0.056625] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+1796806837.755295	[    0.059795] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+1796806837.758785	[    0.061393] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+1796806837.762180	[    0.062397] software IO TLB: area num 4.
+1796806837.763886	[    0.062400] software IO TLB: SWIOTLB bounce buffer size roundup to 256MB
+1796806837.766817	[    0.084209] Fallback order for Node 0: 0 
+1796806837.768661	[    0.084217] Built 1 zonelists, mobility grouping on.  Total pages: 1043446
+1796806837.771744	[    0.084219] Policy zone: Normal
+1796806837.773106	[    0.084233] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+1796806837.776083	[    0.993466] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+1796806837.778950	[    1.082813] ftrace: allocating 63958 entries in 252 pages
+1796806837.781322	[    1.082819] ftrace: allocated 252 pages with 6 groups
+1796806837.783590	[    1.173990] Dynamic Preempt: lazy
+1796806837.785105	[    1.239260] rcu: Preemptible hierarchical RCU implementation.
+1796806837.787635	[    1.239265] rcu:  RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=4.
+1796806837.790682	[    1.239269]  Trampoline variant of Tasks RCU enabled.
+1796806837.792851	[    1.239269]  Rude variant of Tasks RCU enabled.
+1796806837.794898	[    1.239269]  Tracing variant of Tasks RCU enabled.
+1796806837.797080	[    1.239270] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+1796806837.800429	[    1.239271] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+1796806837.803411	[    1.248570] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+1796806837.807185	[    1.248576] RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+1796806837.811247	[    1.601376] NR_IRQS: 524544, nr_irqs: 456, preallocated irqs: 16
+1796806837.813879	[    1.601842] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+1796806837.816920	[    1.601863] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+1796806837.821171	[    1.601956] Console: colour dummy device 80x25
+1796806837.823174	[    1.602092] printk: console [ttyS0] enabled
+1796806837.825046	[    2.108357] ACPI: Core revision 20251212
+1796806837.827211	[    2.110524] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+1796806837.831442	[    2.114758] APIC: Switch to symmetric I/O mode setup
+1796806837.835438	[    2.118769] x2apic enabled
+1796806837.838986	[    2.122304] APIC: Switched APIC routing to: physical x2apic
+1796806837.846579	[    2.129902] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+1796806837.848639	[    2.131965] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x349cd2549ce, max_idle_ns: 440795202126 ns
+1796806837.851933	[    2.135226] Calibrating delay loop (skipped) preset value.. 7299.99 BogoMIPS (lpj=3649998)
+1796806837.854553	[    2.136283] AMD Zen1 DIV0 bug detected. Disable SMT for full protection.
+1796806837.856631	[    2.137230] AMD Zen1 FPDSS bug detected, enabling mitigation.
+1796806837.858711	[    2.139538] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+1796806837.860528	[    2.140225] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+1796806837.862636	[    2.141235] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+1796806837.865885	[    2.142225] Speculative Store Bypass: Vulnerable
+1796806837.867309	[    2.143225] Spectre V2 : Mitigation: Retpolines
+1796806837.868730	[    2.144224] RETBleed: Mitigation: untrained return thunk
+1796806837.870446	[    2.145225] Speculative Return Stack Overflow: Mitigation: SMT disabled
+1796806837.872452	[    2.147223] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+1796806837.875044	[    2.148225] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+1796806837.877645	[    2.149225] Spectre V2 : Enabling Speculation Barrier for firmware calls
+1796806837.879682	[    2.150225] active return thunk: retbleed_return_thunk
+1796806837.881289	[    2.151226] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+1796806837.883924	[    2.152239] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+1796806837.886274	[    2.153224] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+1796806837.888195	[    2.154224] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+1796806837.890270	[    2.155225] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+1796806837.892058	[    2.156224] x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'compacted' format.
+1796806837.917897	[    2.180693] Freeing SMP alternatives memory: 56K
+1796806838.248933	[    2.193641] Memory Encryption Features active: AMD SEV SEV-ES SEV-SNP
+1796806838.250899	[    2.194225] SEV: Status: SEV SEV-ES SEV-SNP 
+1796806838.252258	[    2.195225] pid_max: default: 32768 minimum: 301
+1796806838.253803	[    2.196369] landlock: Up and running.
+1796806838.255001	[    2.197224] Yama: becoming mindful.
+1796806838.256212	[    2.198352] AppArmor: AppArmor initialized
+1796806838.257564	[    2.199224] AppArmor: AppArmor secmark mediation reserved: ready to be enabled
+1796806838.259833	[    2.200317] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+1796806838.262103	[    2.201228] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+1796806838.264687	[    2.202313] VFS: Finished mounting rootfs on nullfs
+1796806838.368458	[    2.306222] smpboot: CPU0: AMD EPYC-v4 Processor (family: 0x17, model: 0x1, stepping: 0x2)
+1796806838.371109	[    2.306235] SEV: APIC: wakeup_secondary_cpu() replaced with wakeup_cpu_via_vmgexit()
+1796806838.373520	[    2.308309] Performance Events: Fam17h+ core perfctr, PMU not available due to virtualization, using software events only.
+1796806838.376930	[    2.309255] signal: max sigframe size: 1776
+1796806838.378337	[    2.310281] rcu: Hierarchical SRCU implementation.
+1796806838.379737	[    2.310283] rcu:  Max phase no-delay instances is 400.
+1796806838.381464	[    2.312268] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+1796806838.388178	[    2.317961] NMI watchdog: Perf NMI watchdog permanently disabled
+1796806838.390229	[    2.318298] smp: Bringing up secondary CPUs ...
+1796806838.391651	[    2.318310] smpboot: Parallel CPU startup disabled by the platform
+1796806838.393833	[    2.320309] smpboot: x86: Booting SMP configuration:
+1796806838.403327	[    2.320321] .... node  #0, CPUs:      #1 #2 #3
+1796806838.404762	[    2.325269] smp: Brought up 1 node, 4 CPUs
+1796806838.406049	[    2.325269] smpboot: Total of 4 processors activated (29199.98 BogoMIPS)
+1796806838.408195	[    2.328300] Memory: 2314904K/4173784K available (23807K kernel code, 4952K rwdata, 16764K rodata, 5292K init, 5856K bss, 1849948K reserved, 0K cma-reserved)
+1796806838.412988	[    2.329300] devtmpfs: initialized
+1796806838.414123	[    2.329300] x86/mm: Memory block size: 128MB
+1796806838.415498	[    2.332244] ACPI: PM: Registering ACPI NVS region [mem 0x0737f000-0x073fefff] (524288 bytes)
+1796806838.418268	[    2.333251] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+1796806838.420880	[    2.333253] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+1796806838.423664	[    2.334226] PM: RTC time: 09:00:38, date: 2026-12-09
+1796806838.425529	[    2.339467] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+1796806838.427587	[    2.343244] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+1796806838.430683	[    2.346261] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+1796806838.434116	[    2.349643] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+1796806838.436777	[    2.349672] audit: initializing netlink subsys (disabled)
+1796806838.438620	[    2.349690] thermal_sys: Registered thermal governor 'fair_share'
+1796806838.440970	[    2.349690] thermal_sys: Registered thermal governor 'bang_bang'
+1796806838.442991	[    2.349690] thermal_sys: Registered thermal governor 'step_wise'
+1796806838.445021	[    2.349690] thermal_sys: Registered thermal governor 'user_space'
+1796806838.447053	[    2.349690] thermal_sys: Registered thermal governor 'power_allocator'
+1796806838.449261	[    2.349690] audit: type=2000 audit(1796806837.533:1): state=initialized audit_enabled=0 res=1
+1796806838.451993	[    2.352561] cpuidle: using governor ladder
+1796806838.453188	[    2.354226] cpuidle: using governor menu
+1796806838.454562	[    2.360286] SEV: Using SNP CPUID table, 34 entries present.
+1796806838.456286	[    2.360289] SEV: SNP running at VMPL2.
+1796806838.457490	[    2.364986] efi: Freeing EFI boot services memory: 47412K
+1796806838.459219	[    2.364990] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+1796806838.461123	[    2.365289] PCI: ECAM [mem 0xe0000000-0xefffffff] (base 0xe0000000) for domain 0000 [bus 00-ff]
+1796806838.463902	[    2.365316] PCI: Using configuration type 1 for base access
+1796806838.465650	[    2.367669] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+1796806838.468454	[    2.368983] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+1796806838.470558	[    2.368985] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+1796806838.472668	[    2.368986] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+1796806838.474787	[    2.368987] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+1796806838.477200	[    2.392984] ACPI: Added _OSI(Module Device)
+1796806838.478799	[    2.392999] ACPI: Added _OSI(Processor Device)
+1796806838.480401	[    2.393005] ACPI: Added _OSI(Processor Aggregator Device)
+1796806838.482008	[    2.393696] ACPI: 1 ACPI AML tables successfully acquired and loaded
+1796806838.484157	[    2.394736] ACPI: \_SB_: platform _OSC: OS support mask [006e7eff]
+1796806838.486866	[    2.395323] ACPI: Interpreter enabled
+1796806838.488125	[    2.395341] ACPI: PM: (supports S0 S3 S4 S5)
+1796806838.489930	[    2.395344] ACPI: Using IOAPIC for interrupt routing
+1796806838.491731	[    2.395483] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+1796806838.495184	[    2.395485] PCI: Using E820 reservations for host bridge windows
+1796806838.497731	[    2.395660] ACPI: Enabled 2 GPEs in block 00 to 3F
+1796806838.499567	[    2.398313] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+1796806838.501575	[    2.398321] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+1796806838.504703	[    2.398363] acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR DPC]
+1796806838.507833	[    2.398399] acpi PNP0A08:00: _OSC: OS now controls [SHPCHotplug PME AER PCIeCapability]
+1796806838.510787	[    2.398700] PCI host bridge to bus 0000:00
+1796806838.512272	[    2.398704] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+1796806838.514503	[    2.398706] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+1796806838.516742	[    2.398707] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+1796806838.519174	[    2.398708] pci_bus 0000:00: root bus resource [mem 0x80000000-0xdfffffff window]
+1796806838.521801	[    2.398709] pci_bus 0000:00: root bus resource [mem 0xf0000000-0xfebfffff window]
+1796806838.524249	[    2.398709] pci_bus 0000:00: root bus resource [mem 0xe000000000-0xe7ffffffff window]
+1796806838.526892	[    2.398710] pci_bus 0000:00: root bus resource [bus 00-ff]
+1796806838.528788	[    2.398850] pci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint
+1796806838.531642	[    2.400807] pci 0000:00:01.0: [1af4:1042] type 00 class 0x010000 conventional PCI endpoint
+1796806838.534501	[    2.402511] pci 0000:00:01.0: BAR 1 [mem 0x80004000-0x80004fff]
+1796806838.536414	[    2.402626] pci 0000:00:01.0: BAR 4 [mem 0xe000000000-0xe000003fff 64bit pref]
+1796806838.538905	[    2.404968] pci 0000:00:02.0: [1af4:1042] type 00 class 0x010000 conventional PCI endpoint
+1796806838.541604	[    2.406283] pci 0000:00:02.0: BAR 1 [mem 0x80003000-0x80003fff]
+1796806838.543538	[    2.406407] pci 0000:00:02.0: BAR 4 [mem 0xe000004000-0xe000007fff 64bit pref]
+1796806838.546057	[    2.408815] pci 0000:00:03.0: [1af4:1042] type 00 class 0x010000 conventional PCI endpoint
+1796806838.548772	[    2.410246] pci 0000:00:03.0: BAR 1 [mem 0x80002000-0x80002fff]
+1796806838.550927	[    2.410370] pci 0000:00:03.0: BAR 4 [mem 0xe000008000-0xe00000bfff 64bit pref]
+1796806838.553268	[    2.412918] pci 0000:00:04.0: [1af4:1041] type 00 class 0x020000 conventional PCI endpoint
+1796806838.556013	[    2.414278] pci 0000:00:04.0: BAR 1 [mem 0x80001000-0x80001fff]
+1796806838.558177	[    2.414392] pci 0000:00:04.0: BAR 4 [mem 0xe00000c000-0xe00000ffff 64bit pref]
+1796806838.560543	[    2.418739] pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+1796806838.563311	[    2.420095] pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+1796806838.565891	[    2.420840] pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+1796806838.568680	[    2.422368] pci 0000:00:1f.2: BAR 4 [io  0x6040-0x605f]
+1796806838.570483	[    2.422391] pci 0000:00:1f.2: BAR 5 [mem 0x80000000-0x80000fff]
+1796806838.572486	[    2.423734] pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+1796806838.575300	[    2.425169] pci 0000:00:1f.3: BAR 4 [io  0x6000-0x603f]
+1796806838.577111	[    2.430450] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+1796806838.579131	[    2.430605] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+1796806838.581153	[    2.430786] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+1796806838.583180	[    2.430963] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+1796806838.585219	[    2.431152] ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+1796806838.587261	[    2.431375] ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+1796806838.589307	[    2.431563] ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+1796806838.591357	[    2.431724] ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+1796806838.593413	[    2.431795] ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+1796806838.595493	[    2.431802] ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+1796806838.597563	[    2.431807] ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+1796806838.599636	[    2.431811] ACPI: PCI: Interrupt link GSID configured for IRQ 19
+1796806838.601505	[    2.431815] ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+1796806838.603587	[    2.431819] ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+1796806838.605673	[    2.431824] ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+1796806838.607769	[    2.431827] ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+1796806838.609654	[    2.432345] iommu: Default domain type: Translated
+1796806838.611337	[    2.432345] iommu: DMA domain TLB invalidation policy: lazy mode
+1796806838.613443	[    2.432345] SCSI subsystem initialized
+1796806838.614711	[    2.432345] ACPI: bus type USB registered
+1796806838.616197	[    2.432345] usbcore: registered new interface driver usbfs
+1796806838.617888	[    2.432345] usbcore: registered new interface driver hub
+1796806838.619801	[    2.432345] usbcore: registered new device driver usb
+1796806838.621509	[    2.432345] pps_core: LinuxPPS API ver. 1 registered
+1796806838.623214	[    2.432345] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+1796806838.626204	[    2.432345] PTP clock support registered
+1796806838.627491	[    2.432345] EDAC MC: Ver: 3.0.0
+1796806838.628565	[    2.433265] efivars: Registered efivars operations
+1796806838.630288	[    2.433392] NetLabel: Initializing
+1796806838.631580	[    2.433392] NetLabel:  domain hash size = 128
+1796806838.632872	[    2.433393] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+1796806838.634821	[    2.433403] NetLabel:  unlabeled traffic allowed by default
+1796806838.636772	[    2.433415] mctp: management component transport protocol core
+1796806838.638726	[    2.433415] NET: Registered PF_MCTP protocol family
+1796806838.640467	[    2.433415] PCI: Using ACPI for IRQ routing
+1796806838.727498	[    2.643225] e820: register RAM buffer resource [mem 0x0080d000-0x008fffff]
+1796806838.729933	[    2.643242] e820: register RAM buffer resource [mem 0x00812000-0x008fffff]
+1796806838.732148	[    2.643248] e820: register RAM buffer resource [mem 0x070ed000-0x07ffffff]
+1796806838.734353	[    2.643249] e820: register RAM buffer resource [mem 0x07b22000-0x07ffffff]
+1796806838.736560	[    2.643250] e820: register RAM buffer resource [mem 0x07b6f000-0x07ffffff]
+1796806838.738554	[    2.643250] e820: register RAM buffer resource [mem 0x07bf8000-0x07ffffff]
+1796806838.740773	[    2.643251] e820: register RAM buffer resource [mem 0x07ffe000-0x07ffffff]
+1796806838.743005	[    2.643289] vgaarb: loaded
+1796806838.743896	[    2.643292] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+1796806838.745239	[    2.643297] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+1796806838.747255	[    2.647845] clocksource: Switched to clocksource kvm-clock
+1796806838.748824	[    2.647990] VFS: Disk quotas dquot_6.6.0
+1796806838.750180	[    2.647999] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+1796806838.752205	[    2.649516] AppArmor: AppArmor Filesystem Enabled
+1796806838.753783	[    2.649554] acpi PNP0C01:00: Reserved [mem 0xe0000000-0xefffffff]
+1796806838.755596	[    2.649575] pnp: PnP ACPI init
+1796806838.756731	[    2.650200] pnp: PnP ACPI: found 5 devices
+1796806838.758095	[    2.656002] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+1796806838.760823	[    2.656063] NET: Registered PF_INET protocol family
+1796806838.762195	[    2.656116] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+1796806838.764482	[    2.666463] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+1796806838.767238	[    2.666473] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+1796806838.769539	[    2.666482] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+1796806838.772080	[    2.666510] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+1796806838.774393	[    2.666533] TCP: Hash tables configured (established 32768 bind 32768)
+1796806838.776484	[    2.666574] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+1796806838.778809	[    2.666588] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+1796806838.780904	[    2.666598] UDP-Lite hash table entries: 2048 (order: 5, 131072 bytes, linear)
+1796806838.783483	[    2.666632] NET: Registered PF_UNIX/PF_LOCAL protocol family
+1796806838.785365	[    2.666641] NET: Registered PF_XDP protocol family
+1796806838.787041	[    2.666652] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+1796806838.788925	[    2.666654] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+1796806838.791053	[    2.666656] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+1796806838.818156	[    2.666656] pci_bus 0000:00: resource 7 [mem 0x80000000-0xdfffffff window]
+1796806838.820512	[    2.666657] pci_bus 0000:00: resource 8 [mem 0xf0000000-0xfebfffff window]
+1796806838.822654	[    2.666657] pci_bus 0000:00: resource 9 [mem 0xe000000000-0xe7ffffffff window]
+1796806838.824789	[    2.666886] PCI: CLS 0 bytes, default 64
+1796806838.826226	[    2.667037] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+1796806838.828375	[    2.667039] software IO TLB: mapped [mem 0x0000000060fbb000-0x0000000070fbb000] (256MB)
+1796806838.830769	[    2.667065] Trying to unpack rootfs image as initramfs...
+1796806838.832448	[    2.667197] SEV: SNP guest platform devices initialized.
+1796806838.834135	[    2.667218] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x349cd2549ce, max_idle_ns: 440795202126 ns
+1796806838.837269	[    2.667713] Initialise system trusted keyrings
+1796806838.838717	[    2.667730] Key type blacklist registered
+1796806838.839932	[    2.667843] workingset: timestamp_bits=36 max_order=20 bucket_order=0
+1796806838.842118	[    2.668192] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+1796806838.843818	[    2.668284] fuse: init (API version 7.45)
+1796806838.845652	[    2.679661] integrity: Platform Keyring initialized
+1796806838.847391	[    2.679663] integrity: Machine keyring initialized
+1796806838.848857	[    2.685406] Key type asymmetric registered
+1796806838.850333	[    2.685407] Asymmetric key parser 'x509' registered
+1796806838.851799	[    2.685428] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+1796806838.854254	[    2.685491] io scheduler mq-deadline registered
+1796806838.855479	[    2.691544] ledtrig-cpu: registered to indicate activity on CPUs
+1796806838.857450	[    2.691726] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+1796806838.859671	[    2.691835] ACPI: button: Power Button [PWRF]
+1796806838.861440	[    2.694389] ACPI: \_SB_.GSIF: Enabled at IRQ 21
+1796806838.862931	[    2.697098] ACPI: \_SB_.GSIG: Enabled at IRQ 22
+1796806838.864421	[    2.699779] ACPI: \_SB_.GSIH: Enabled at IRQ 23
+1796806838.865917	[    2.702425] ACPI: \_SB_.GSIE: Enabled at IRQ 20
+1796806838.867411	[    2.705063] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+1796806838.869407	[    2.734056] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+1796806838.871650	[    2.738971] Linux agpgart interface v0.103
+1796806838.872900	[    2.741983] loop: module loaded
+1796806838.873904	[    2.742361] virtio_blk virtio0: 4/0/0 default/read/poll queues
+1796806838.876182	[    2.759667] virtio_blk virtio0: [vda] 262144 512-byte logical blocks (134 MB/128 MiB)
+1796806838.878696	[    2.760370] software IO TLB: Memory encryption is active and system is using DMA bounce buffers
+1796806838.881237	[    2.760826]  vda: vda1
+1796806838.882003	[    2.761243] virtio_blk virtio1: 4/0/0 default/read/poll queues
+1796806838.884026	[    2.773744] Freeing initrd memory: 70664K
+1796806838.885299	[    2.775518] virtio_blk virtio1: [vdb] 1271808 512-byte logical blocks (651 MB/621 MiB)
+1796806838.887840	[    2.776307]  vdb: vdb1 vdb2
+1796806838.888859	[    2.776693] virtio_blk virtio2: 4/0/0 default/read/poll queues
+1796806838.890651	[    2.789738] virtio_blk virtio2: [vdc] 141312 512-byte logical blocks (72.4 MB/69.0 MiB)
+1796806838.894242	[    2.790492] ACPI: bus type drm_connector registered
+1796806838.895782	[    2.790635] tun: Universal TUN/TAP device driver, 1.6
+1796806838.897590	[    2.805954] PPP generic driver version 2.4.2
+1796806838.898973	[    2.806096] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+1796806838.901560	[    2.808611] serio: i8042 KBD port at 0x60,0x64 irq 1
+1796806838.903115	[    2.808621] serio: i8042 AUX port at 0x60,0x64 irq 12
+1796806838.904667	[    2.808725] mousedev: PS/2 mouse device common for all mice
+1796806838.906482	[    2.808842] rtc_cmos 00:04: RTC can wake from S4
+1796806838.908045	[    2.810150] rtc_cmos 00:04: registered as rtc0
+1796806838.909344	[    2.810340] rtc_cmos 00:04: setting system clock to 2026-12-09T09:00:38 UTC (1796806838)
+1796806838.911689	[    2.810490] rtc_cmos 00:04: alarms up to one day, y3k, 242 bytes nvram
+1796806838.913517	[    2.810502] i2c_dev: i2c /dev entries driver
+1796806838.914824	[    2.810524] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+1796806838.918235	[    2.810545] device-mapper: uevent: version 1.0.3
+1796806838.919554	[    2.810594] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+1796806838.922190	[    2.810647] drop_monitor: Initializing network drop monitor service
+1796806838.924041	[    2.810731] NET: Registered PF_INET6 protocol family
+1796806838.925360	[    2.811028] Segment Routing with IPv6
+1796806838.926421	[    2.811035] In-situ OAM (IOAM) with IPv6
+1796806838.927750	[    2.811053] NET: Registered PF_PACKET protocol family
+1796806838.929081	[    2.811093] Key type dns_resolver registered
+1796806838.930415	[    2.814133] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+1796806838.932811	[    2.814513] IPI shorthand broadcast: enabled
+1796806838.934155	[    2.816734] registered taskstats version 1
+1796806838.935223	[    2.833550] Loading compiled-in X.509 certificates
+1796806838.936562	[    2.833941] Loaded X.509 cert 'Build time autogenerated kernel key: 01b4e64ff4f6339fc0a8988bffba455bf880659a'
+1796806838.939518	[    2.834156] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing 2025 Kmod: d541cef61dc7e793b7eb7e899970a2eef0b5dc8c'
+1796806838.942479	[    2.834390] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing: 14df34d1a87cf37625abec039ef2bf521249b969'
+1796806838.945180	[    2.834607] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing 2025 Kmod: 4627603d2357a2a3f81006370894c221175893e9'
+1796806838.948434	[    2.834826] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing: 88f752e560a1e0737e31163a466ad7b70a850c19'
+1796806838.951152	[    2.834827] blacklist: Loading compiled-in revocation X.509 certificates
+1796806838.953061	[    2.834836] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing: 61482aa2830d0ab2ad5af10b7250da9033ddcef0'
+1796806838.955798	[    2.834842] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2017): 242ade75ac4a15e50d50c84b0d45ff3eae707a03'
+1796806838.958814	[    2.834849] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (ESM 2018): 365188c1d374d6b07c3c8f240f8ef722433d6a8b'
+1796806838.961837	[    2.834859] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2019): c0746fd6c5da3ae827864651ad66ae47fe24b3e8'
+1796806838.964873	[    2.834865] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v1): a8d54bbb3825cfb94fa13c9f8a594a195c107b8d'
+1796806838.967912	[    2.834870] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v2): 4cf046892d6fd3c9a5b03f98d845f90851dc6a8c'
+1796806838.970964	[    2.834876] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v3): 100437bb6de6e469b581e61cd66bce3ef4ed53af'
+1796806838.974014	[    2.834881] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (Ubuntu Core 2019): c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9'
+1796806838.977075	[    2.837240] Demotion targets for Node 0: null
+1796806838.978474	[    2.837327] Key type .fscrypt registered
+1796806838.979591	[    2.837328] Key type fscrypt-provisioning registered
+1796806838.980996	[    2.837382] Key type big_key registered
+1796806838.985279	[    2.900447] Key type encrypted registered
+1796806838.986683	[    2.900460] AppArmor: AppArmor sha256 policy hashing enabled
+1796806838.988086	[    2.900467] ima: No TPM chip found, activating TPM-bypass!
+1796806838.989768	[    2.900471] Loading compiled-in module X.509 certificates
+1796806838.991457	[    2.900728] Loaded X.509 cert 'Build time autogenerated kernel key: 01b4e64ff4f6339fc0a8988bffba455bf880659a'
+1796806838.994280	[    2.900729] ima: Allocated hash algorithm: sha256
+1796806838.995981	[    2.900744] ima: No architecture policies found
+1796806838.997393	[    2.900763] evm: Initialising EVM extended attributes:
+1796806838.999095	[    2.900764] evm: security.selinux
+1796806839.000229	[    2.900765] evm: security.SMACK64
+1796806839.001487	[    2.900765] evm: security.SMACK64EXEC
+1796806839.002060	[    2.900766] evm: security.SMACK64TRANSMUTE
+1796806839.003211	[    2.900766] evm: security.SMACK64MMAP
+1796806839.003781	[    2.900766] evm: security.apparmor
+1796806839.004640	[    2.900766] evm: security.ima
+1796806839.005572	[    2.900767] evm: security.capability
+1796806839.006256	[    2.900767] evm: HMAC attrs: 0x1
+1796806839.007293	[    2.901067] PM:   Magic number: 6:627:19
+1796806839.008352	[    2.901301] RAS: Correctable Errors collector initialized.
+1796806839.009506	[    2.901508] Unstable clock detected, switching default tracing clock to "global"
+1796806839.010949	[    2.901508] If you want to keep using the local clock, then add:
+1796806839.012107	[    2.901508]   "trace_clock=local"
+1796806839.012686	[    2.901508] on the kernel command line
+1796806839.013557	[    2.906438] clk: Disabling unused clocks
+1796806839.014430	[    2.906441] PM: genpd: Disabling unused power domains
+1796806839.015597	[    2.928747] Freeing unused decrypted memory: 2028K
+1796806839.016469	[    2.930982] Freeing unused kernel image (initmem) memory: 5292K
+1796806839.017929	[    2.930999] Write protecting the kernel read-only data: 43008k
+1796806839.019098	[    2.934206] Freeing unused kernel image (text/rodata gap) memory: 768K
+1796806839.020851	[    2.935779] Freeing unused kernel image (rodata/data gap) memory: 1668K
+1796806839.052747	[    2.967892] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+1796806839.054655	[    2.967910] Run /init as init process
+1796806839.055539	P+q6E616D65\[    3.306598] systemd[1]: Inserted module 'autofs4'
+1796806839.404793	[    3.319946] systemd[1]: Successfully made /usr/ read-only.
+1796806839.406055	]104\[    3.656337] systemd[1]: systemd 259.5-0ubuntu3.4 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+1796806839.747657	[    3.656364] systemd[1]: Detected virtualization kvm.
+1796806839.748599	Booting[    3.656407] systemd[1]: Detected architecture x86-64.
+1796806839.750121	 initrd of Ubuntu 26.04.1 LTS dracut-110-11ubuntu0.1 (Initramfs).
+1796806839.751939	[    3.656408] systemd[1]: Running in initrd.
+1796806839.752540	[    3.666962] systemd[1]: Initializing machine ID from random generator.
+1796806839.753753	]3008;start=936[    3.667002] systemd[1]: No hostname configured, using default hostname.
+1796806839.755576	4dd5691ca4d4bbb12e688435dbe4b;user=root;hostname=localhost;machineid=6b956c4eeb684c3cb3da0055a06a2167;bootid=ada1412a6d8f44d2bff606454b189d85;pid=1;pidfdid=1;comm=systemd;type=boot\[    3.667028] systemd[1]: Hostname set to <localhost>.
+1796806839.783513	[    3.698665] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+1796806839.789539	[    3.704676] systemd-veritysetup-generator[104]: Using data device /dev/disk/by-partuuid/c1ed77d7-9736-bdca-a273-93e08e156c7a and hash device /dev/disk/by-partuuid/ee099420-cada-b230-adf7-df8eccfca099 for root.
+1796806839.825035	[    3.740170] systemd[1]: Queued start job for default target initrd.target.
+1796806839.831072	[    3.746241] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+1796806839.832561	[  OK  ] Created slice system-modprobe.slice - Slice /system/modprobe.
+1796806839.835024	[    3.749917] systemd[1]: Created slice system-systemd\x2dveritysetup.slice - Slice /system/systemd-veritysetup.
+1796806839.836863	[  OK  ] Created slice system-systemd\x2dve… Slice /system/systemd-veritysetup.
+1796806839.839083	[    3.754019] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+1796806839.841021	[  OK  ] Started systemd-ask-password-conso…equests to Console Directory Watch.
+1796806839.843294	[    3.758260] systemd[1]: Expecting device dev-disk-by\x2dpartuuid-c1ed77d7\x2d9736\x2dbdca\x2da273\x2d93e08e156c7a.device - /dev/disk/by-partuuid/c1ed77d7-9736-bdca-a273-93e08e156c7a...
+1796806839.846218	         Expecting device dev-disk-by\x2dpa…77d7-9736-bdca-a273-93e08e156c7a...
+1796806839.848178	[    3.763247] systemd[1]: Expecting device dev-disk-by\x2dpartuuid-ee099420\x2dcada\x2db230\x2dadf7\x2ddf8eccfca099.device - /dev/disk/by-partuuid/ee099420-cada-b230-adf7-df8eccfca099...
+1796806839.851119	         Expecting device dev-disk-by\x2dpa…9420-cada-b230-adf7-df8eccfca099...
+1796806839.853089	[    3.768227] systemd[1]: Expecting device dev-mapper-root.device - /dev/mapper/root...
+1796806839.854729	         Expecting device dev-mapper-root.device - /dev/mapper/root...
+1796806839.856380	[    3.771439] systemd[1]: Expecting device dev-tpm0.device - /dev/tpm0...
+1796806839.857699	         Expecting device dev-tpm0.device - /dev/tpm0...
+1796806839.859022	[    3.774153] systemd[1]: Expecting device dev-tpmrm0.device - /dev/tpmrm0...
+1796806839.860344	         Expecting device dev-tpmrm0.device - /dev/tpmrm0...
+1796806839.862001	[    3.777023] systemd[1]: Reached target initrd-usr-fs.target - Initrd /usr File System.
+1796806839.863662	[  OK  ] Reached target initrd-usr-fs.target - Initrd /usr File System.
+1796806839.865665	[    3.780507] systemd[1]: Reached target paths.target - Path Units.
+1796806839.866665	[  OK  ] Reached target paths.target - Path Units.
+1796806839.868341	[    3.783236] systemd[1]: Reached target slices.target - Slice Units.
+1796806839.869344	[  OK  ] Reached target slices.target - Slice Units.
+1796806839.871022	[    3.786020] systemd[1]: Reached target swap.target - Swaps.
+1796806839.872029	[  OK  ] Reached target swap.target - Swaps.
+1796806839.873375	[    3.788541] systemd[1]: Reached target timers.target - Timer Units.
+1796806839.874729	[  OK  ] Reached target timers.target - Timer Units.
+1796806839.876420	[    3.791395] systemd[1]: Listening on iscsid.socket - Open-iSCSI iscsid Socket.
+1796806839.877766	[  OK  ] Listening on iscsid.socket - Open-iSCSI iscsid Socket.
+1796806839.879808	[    3.794651] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+1796806839.881162	[  OK  ] Listening on systemd-journald-dev-…socket - Journal Socket (/dev/log).
+1796806839.883541	[    3.798540] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+1796806839.884897	[  OK  ] Listening on systemd-journald.socket - Journal Sockets.
+1796806839.886945	[    3.801847] systemd[1]: Listening on systemd-networkd.socket - Network Management Netlink Socket.
+1796806839.888650	[  OK  ] Listening on systemd-networkd.sock… Network Management Netlink Socket.
+1796806839.890704	[    3.805731] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+1796806839.892076	[  OK  ] Listening on systemd-udevd-control.socket - udev Control Socket.
+1796806839.894482	[    3.809344] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+1796806839.895856	[  OK  ] Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+1796806839.897928	[    3.812828] systemd[1]: Reached target sockets.target - Socket Units.
+1796806839.898964	[  OK  ] Reached target sockets.target - Socket Units.
+1796806839.900693	[    3.815750] systemd[1]: dracut-cmdline-ask.service - dracut ask for additional cmdline parameters skipped, no trigger condition checks were met.
+1796806839.903481	[    3.816393] systemd[1]: Starting dracut-cmdline.service - dracut cmdline hook...
+1796806839.905218	         Starting dracut-cmdline.service - dracut cmdline hook...
+1796806839.906962	[    3.821386] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+1796806839.908698	         Starting kmod-static-nodes.service…eate List of Static Device Nodes...
+1796806839.914711	         Starting modprobe@dm_multipath.ser… Load[    3.829859] systemd[1]: Starting modprobe@dm_multipath.service - Load Kernel Module dm_multipath...
+1796806839.918212	 Kernel Module dm_multipath...
+1796806839.918910	[    3.834002] systemd[1]: systemd-battery-check.service - Early Battery Level Check skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/class/power_supply
+1796806839.922326	         Starting systemd-journald.serv[    3.837443] systemd[1]: Starting systemd-journald.service - Journal Service...
+1796806839.925168	ice - Journal Service...
+1796806839.927372	         Starting systemd-modules-load.[    3.842505] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+1796806839.930120	service - Load Kernel Modules...
+1796806839.932331	[    3.847481] systemd[1]: Starting systemd-network-generator.service - Generate Network Units from Kernel Command Line...
+1796806839.934456	         Starting systemd-network-generator…k Units from Kernel Command Line...
+1796806839.937399	[    3.852574] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+1796806839.939177	[  OK  ] Finished kmod-static-nodes.service…Create Lis[    3.855739] systemd-journald[157]: Collecting audit messages is disabled.
+1796806839.942035	t of Static Device Nodes.
+1796806839.943139	[    3.858303] systemd[1]: modprobe@dm_multipath.service: Deactivated successfully.
+1796806839.944567	[  OK      3.858602] systemd[1]: Finished modprobe@dm_multipath.service - Load Kernel Module dm_multipath.
+1796806839.946722	0m] Finished modprobe@dm_multipath.ser… - Load Kernel Module dm_multipath.
+1796806839.948882	[    3.864024] systemd[1]: Started systemd-journald.service - Journal Service.
+1796806839.950325	[  OK  ] Started systemd-journald.service - Journal Service.
+1796806839.952849	[  OK  ] Finished systemd-modules-load.service - Load Kernel Modules.
+1796806839.955487	[  OK  ] Finished systemd-network-generator…ork Units from Kernel Command Line.
+1796806839.958821	[  OK  ] Reached target network-pre.target - Preparation for Network.
+1796806839.961358	[  OK  ] Listening on systemd-networkd-reso…ork Management Resolve Hook Socket.
+1796806839.964083	         Starting multipathd.service - Devi…pper Multipath Device Controller...
+1796806839.966268	[    3.348692] dracut-cmdline[146]: Warning: Kernel command line option 'copymods' is deprecated, use 'rd.driver.export' instead.
+1796806839.969183	         Starting systemd-sysctl.service - Apply Kernel Variables...
+1796806839.971586	         Starting systemd-tmpfiles-setup-de… Device Nodes in /dev gracefully...
+1796806839.980461	[  OK  ] Finished systemd-tmpfiles-setup-de…ic Device Nodes in /dev gracefully.
+1796806839.983028	[  OK  ] Started multipathd.service - Devic…Mapper Multipath Device Controller.
+1796806839.985599	[  OK  ] Finished systemd-sysctl.service - Apply Kernel Variables.
+1796806839.988990	         Starting systemd-tmpfiles-setup-de…eate Static Device Nodes in /dev...
+1796806840.002489	[  OK  ] Finished systemd-tmpfiles-setup-de…Create Static Device Nodes in /dev.
+1796806840.005068	[  OK  ] Reached target local-fs-pre.target…Preparation for Local File Systems.
+1796806840.007652	[  OK  ] Reached target local-fs.target - Local File Systems.
+1796806840.009955	         Starting systemd-tmpfiles-setup.se…ate System Files and Directories...
+1796806840.019536	[  OK  ] Finished systemd-tmpfiles-setup.se…reate System Files and Directories.
+1796806840.049597	[  OK  ] Finished dracut-cmdline.service - dracut cmdline hook.
+1796806840.052601	         Starting dracut-pre-udev.service - dracut pre-udev hook...
+1796806840.075717	[  OK  ] Finished dracut-pre-udev.service - dracut pre-udev hook.
+1796806840.078709	         Starting systemd-udevd.service - R…ager for Device Events and Files...
+1796806840.113063	[  OK  ] Started systemd-udevd.service - Ru…anager for Device Events and Files.
+1796806840.117945	         Starting dracut-pre-trigger.service - dracut pre-trigger hook...
+1796806840.127276	         Starting systemd-networkd.service - Network Management...
+1796806840.142047	[  OK  ] Finished dracut-pre-trigger.service - dracut pre-trigger hook.
+1796806840.145127	         Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+1796806840.186680	[  OK  ] Started systemd-networkd.service - Network Management.
+1796806840.188973	[  OK  ] Reached target network.target - Network.
+1796806840.227394	[  OK  ] Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+1796806840.230318	         Starting dracut-initqueue.service - dracut initqueue hook...
+1796806840.277513	[  OK  ] Found device dev-disk-by\x2dpartuu…ed77d7-9736-bdca-a273-93e08e156c7a.
+1796806840.283610	[  OK  ] Found device dev-disk-by\x2dpartuu…099420-cada-b230-adf7-df8eccfca099.
+1796806840.287468	         Starting systemd-veritysetup@root.…egrity Protection Setup for root...
+1796806840.323771	[  OK  ] Found device dev-tpm0.device - /dev/tpm0.
+1796806840.326512	[  OK  ] Found device dev-tpmrm0.device - /dev/tpmrm0.
+1796806840.328754	[  OK  ] Reached target tpm2.target - Trusted Platform Module.
+1796806840.332174	         Starting systemd-pcrphase-initrd.service - TPM PCR Barrier (initrd)...
+1796806840.343413	[  OK  ] Found device dev-mapper-root.device - /dev/mapper/root.
+1796806840.345665	[  OK  ] Finished systemd-veritysetup@root.…ntegrity Protection Setup for root.
+1796806840.348310	[  OK  ] Finished systemd-pcrphase-initrd.service - TPM PCR Barrier (initrd).
+1796806840.350612	[  OK  ] Reached target cryptsetup.target - Local Encrypted Volumes.
+1796806840.352527	[  OK  ] Reached target initrd-root-device.target - Initrd Root Device.
+1796806840.354450	[  OK  ] Reached target veritysetup.target - Local Verity Protected Volumes.
+1796806840.886048	[  OK  ] Finished dracut-initqueue.service - dracut initqueue hook.
+1796806840.888326	[  OK  ] Reached target remote-fs-pre.targe…reparation for Remote File Systems.
+1796806840.890642	[  OK  ] Reached target remote-cryptsetup.target - Remote Encrypted Volumes.
+1796806840.892964	[  OK  ] Reached target remote-fs.target - Remote File Systems.
+1796806840.894509	[  OK  ] Reached target remote-veritysetup.… - Remote Verity Protected Volumes.
+1796806840.897317	         Starting dracut-pre-mount.service - dracut pre-mount hook...
+1796806840.914474	[  OK  ] Finished dracut-pre-mount.service - dracut pre-mount hook.
+1796806840.917224	         Starting systemd-fsck-root.service…System Check on /dev/mapper/root...
+1796806840.927588	[  OK  ] Finished systemd-fsck-root.service…e System Check on /dev/mapper/root.
+1796806840.937669	         Mounting sys-kernel-config.mount - Kernel Configuration File System...
+1796806840.940119	         Mounting sysroot.mount - /sysroot...
+1796806840.947214	[  OK  ] Mounted sys-kernel-config.mount - Kernel Configuration File System.
+1796806840.950031	[  OK  ] Mounted sysroot.mount - /sysroot.
+1796806840.952018	[  OK  ] Reached target sysinit.target - System Initialization.
+1796806840.953978	[  OK  ] Reached target basic.target - Basic System.
+1796806840.956098	         Starting systemd-volatile-root.ser…force Volatile Root File Systems...
+1796806840.966259	[  OK  ] Finished systemd-volatile-root.ser…Enforce Volatile Root File Systems.
+1796806840.968623	[  OK  ] Reached target initrd-root-fs.target - Initrd Root File System.
+1796806840.971331	         Starting initrd-parse-etc.service …ints Configured in the Real Root...
+1796806840.985183	[  OK  ] Finished initrd-parse-etc.service …points Configured in the Real Root.
+1796806840.987564	[  OK  ] Reached target initrd-fs.target - Initrd File Systems.
+1796806840.989550	[  OK  ] Reached target initrd.target - Initrd Default Target.
+1796806840.991855	         Starting dracut-mount.service - dracut mount hook...
+1796806841.008216	[  OK  ] Finished dracut-mount.service - dracut mount hook.
+1796806841.011046	         Starting dracut-pre-pivot.service …racut pre-pivot and cleanup hook...
+1796806841.029833	[    4.412604] dracut-pre-pivot[567]: Warning: /lib/modules/7.0.0-34-generic exists. To export modules set rd.driver.export=force!
+1796806841.036394	[  OK  ] Finished dracut-pre-pivot.service - dracut pre-pivot and cleanup hook.
+1796806841.039575	         Starting initrd-cleanup.service - …ing Up and Shutting Down Daemons...
+1796806841.050339	[  OK  ] Stopped target network.target - Network.
+1796806841.052349	[  OK  ] Stopped target remote-cryptsetup.target - Remote Encrypted Volumes.
+1796806841.054366	[  OK  ] Stopped target remote-veritysetup.… - Remote Verity Protected Volumes.
+1796806841.056382	[  OK  ] Stopped target timers.target - Timer Units.
+1796806841.058405	[  OK  ] Stopped dracut-pre-pivot.service - dracut pre-pivot and cleanup hook.
+1796806841.060424	[  OK  ] Stopped target initrd.target - Initrd Default Target.
+1796806841.062451	[  OK  ] Stopped target basic.target - Basic System.
+1796806841.064071	[  OK  ] Stopped target initrd-root-device.target - Initrd Root Device.
+1796806841.066099	[  OK  ] Stopped target initrd-usr-fs.target - Initrd /usr File System.
+1796806841.068129	[  OK  ] Stopped target paths.target - Path Units.
+1796806841.069753	[  OK  ] Stopped target remote-fs.target - Remote File Systems.
+1796806841.071789	[  OK  ] Stopped target remote-fs-pre.targe…reparation for Remote File Systems.
+1796806841.073825	[  OK  ] Stopped target slices.target - Slice Units.
+1796806841.075462	[  OK  ] Stopped target sockets.target - Socket Units.
+1796806841.077102	[  OK  ] Stopped target sysinit.target - System Initialization.
+1796806841.079149	[  OK  ] Stopped target swap.target - Swaps.
+1796806841.080791	[  OK  ] Stopped target veritysetup.target - Local Verity Protected Volumes.
+1796806841.082840	[  OK  ] Closed iscsid.socket - Open-iSCSI iscsid Socket.
+1796806841.084900	[  OK  ] Stopped dracut-mount.service - dracut mount hook.
+1796806841.086547	[  OK  ] Stopped dracut-pre-mount.service - dracut pre-mount hook.
+1796806841.088606	[  OK  ] Stopped target cryptsetup.target - Local Encrypted Volumes.
+1796806841.090667	[  OK  ] Stopped systemd-ask-password-conso…equests to Console Directory Watch.
+1796806841.093146	[  OK  ] Stopped dracut-initqueue.service - dracut initqueue hook.
+1796806841.095214	         Stopping systemd-networkd.service - Network Management...
+1796806841.097378	         Stopping systemd-pcrphase-initrd.service - TPM PCR Barrier (initrd)...
+1796806841.099448	[  OK  ] Stopped systemd-tmpfiles-setup.ser…reate System Files and Directories.
+1796806841.101944	[  OK  ] Stopped target local-fs.target - Local File Systems.
+1796806841.103607	[  OK  ] Stopped target local-fs-pre.target…Preparation for Local File Systems.
+1796806841.106112	         Stopping multipathd.service - Devi…pper Multipath Device Controller...
+1796806841.108195	[  OK  ] Stopped systemd-udev-trigger.service - Coldplug All udev Devices.
+1796806841.110710	[  OK  ] Stopped dracut-pre-trigger.service - dracut pre-trigger hook.
+1796806841.113625	[  OK  ] Stopped systemd-pcrphase-initrd.service - TPM PCR Barrier (initrd).
+1796806841.117156	[  OK  ] Stopped systemd-networkd.service - Network Management.
+1796806841.119668	[  OK  ] Finished initrd-cleanup.service - …aning Up and Shutting Down Daemons.
+1796806841.122432	[  OK  ] Stopped target tpm2.target - Trusted Platform Module.
+1796806841.124535	[  OK  ] Closed systemd-networkd-resolve-ho…ork Management Resolve Hook Socket.
+1796806841.126637	[  OK  ] Stopped target network-pre.target - Preparation for Network.
+1796806841.128745	[  OK  ] Closed systemd-networkd.socket - Network Management Netlink Socket.
+1796806841.130857	[  OK  ] Stopped systemd-sysctl.service - Apply Kernel Variables.
+1796806841.132553	[  OK  ] Stopped systemd-modules-load.service - Load Kernel Modules.
+1796806841.134675	         Stopping systemd-udevd.service - R…ager for Device Events and Files...
+1796806841.137237	[  OK  ] Stopped multipathd.service - Devic…Mapper Multipath Device Controller.
+1796806841.146285	[  OK  ] Stopped systemd-udevd.service - Ru…anager for Device Events and Files.
+1796806841.148833	[  OK  ] Closed systemd-udevd-control.socket - udev Control Socket.
+1796806841.150966	[  OK  ] Stopped dracut-pre-udev.service - dracut pre-udev hook.
+1796806841.153096	[  OK  ] Stopped dracut-cmdline.service - dracut cmdline hook.
+1796806841.155426	         Starting initrd-udevadm-cleanup-db.service - Cleanup udev Database...
+1796806841.157559	[  OK  ] Stopped systemd-network-generator.…ork Units from Kernel Command Line.
+1796806841.160129	[  OK  ] Stopped systemd-tmpfiles-setup-dev…Create Static Device Nodes in /dev.
+1796806841.162271	[  OK  ] Stopped systemd-tmpfiles-setup-dev…ic Device Nodes in /dev gracefully.
+1796806841.164847	[  OK  ] Stopped kmod-static-nodes.service …Create List of Static Device Nodes.
+1796806841.169396	[  OK  ] Finished initrd-udevadm-cleanup-db.service - Cleanup udev Database.
+1796806841.171985	[  OK  ] Reached target initrd-switch-root.target - Switch Root.
+1796806841.174366	         Starting initrd-switch-root.service - Switch Root...
+1796806841.262165	P+q6E616D65\]104\
+1796806841.948188	Welcome to Ubuntu 26.04.1 LTS!
+1796806841.949489	
+1796806841.950181	]3008;start=10be665c629740fcae8aa5de259d01cb;user=root;hostname=ubuntu;machineid=a5d992998569449b84c03250f6d3764e;bootid=ada1412a6d8f44d2bff606454b189d85;pid=1;pidfdid=1;comm=systemd;type=boot\[  OK  ] Stopped initrd-switch-root.service - Switch Root.
+1796806842.160703	[  OK  ] Created slice system-serial\x2dget…slice - Slice /system/serial-getty.
+1796806842.163334	[  OK  ] Created slice system-xfs_scrub.sli…xfs_scrub background service slice.
+1796806842.166004	[  OK  ] Created slice user.slice - User and Session Slice.
+1796806842.168182	[  OK  ] Started systemd-ask-password-wall.…d Requests to Wall Directory Watch.
+1796806842.170361	[  OK  ] Set up automount proc-sys-fs-binfm…ormats File System Automount Point.
+1796806842.172985	         Expecting device dev-tpm0.device - /dev/tpm0...
+1796806842.174294	         Expecting device dev-tpmrm0.device - /dev/tpmrm0...
+1796806842.176049	         Expecting device dev-ttyS0.device - /dev/ttyS0...
+1796806842.177800	[  OK  ] Reached target blockdev@dev-mapper…e Preparation for /dev/mapper/root.
+1796806842.179997	[  OK  ] Reached target imports.target - Image Downloads.
+1796806842.181754	[  OK  ] Stopped target initrd-switch-root.target - Switch Root.
+1796806842.183515	[  OK  ] Stopped target initrd-fs.target - Initrd File Systems.
+1796806842.185722	[  OK  ] Stopped target initrd-root-fs.target - Initrd Root File System.
+1796806842.187485	[  OK  ] Reached target integritysetup.targ… Local Integrity Protected Volumes.
+1796806842.190136	[  OK  ] Reached target slices.target - Slice Units.
+1796806842.191901	[  OK  ] Reached target snapd.mounts-pre.target - Mounting snaps.
+1796806842.193671	[  OK  ] Reached target snapd.mounts.target - Mounted snaps.
+1796806842.195445	[  OK  ] Reached target swap.target - Swaps.
+1796806842.197221	[  OK  ] Reached target time-set.target - System Time Set.
+1796806842.198997	[  OK  ] Reached target veritysetup.target - Local Verity Protected Volumes.
+1796806842.201221	[  OK  ] Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+1796806842.203449	[  OK  ] Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+1796806842.205234	[  OK  ] Listening on syslog.socket - Syslog Socket.
+1796806842.207467	[  OK  ] Listening on systemd-ask-password.… User Interactively for a Password.
+1796806842.210148	[  OK  ] Listening on systemd-creds.socket - Credential Encryption/Decryption.
+1796806842.212832	[  OK  ] Listening on systemd-factory-reset.socket - Factory Reset Management.
+1796806842.215523	[  OK  ] Listening on systemd-mute-console.…nsole Output Muting Service Socket.
+1796806842.217764	[  OK  ] Listening on systemd-networkd-varl… Network Management Varlink Socket.
+1796806842.220466	[  OK  ] Listening on systemd-networkd.sock… Network Management Netlink Socket.
+1796806842.222716	[  OK  ] Listening on systemd-resolved-moni…t - Resolve Monitor Varlink Socket.
+1796806842.224973	[  OK  ] Listening on systemd-resolved-varl…t - Resolve Service Varlink Socket.
+1796806842.227229	[  OK  ] Listening on systemd-udevd-control.socket - udev Control Socket.
+1796806842.229488	[  OK  ] Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+1796806842.232384	         Mounting dev-hugepages.mount - Huge Pages File System...
+1796806842.234702	         Mounting dev-mqueue.mount - POSIX Message Queue File System...
+1796806842.248765	         Mounting sys-kernel-debug.mount - Kernel Debug File System...
+1796806842.251268	         Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+1796806842.255699	         Mounting tmp.mount - Temporary Directory /tmp...
+1796806842.258450	         Starting systemd-journald.service - Journal Service...
+1796806842.260986	         Starting keyboard-setup.service - Set the console keyboard layout...
+1796806842.263840	         Starting kmod-static-nodes.service…eate List of Static Device Nodes...
+1796806842.267315	         Starting lvm2-monitor.service - Mo…ing dmeventd or progress polling...
+1796806842.272055	         Starting modprobe@efi_pstore.servi… - Load Kernel Module efi_pstore...
+1796806842.274860	         Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+1796806842.277560	[  OK  ] Stopped systemd-fsck-root.service - File System Check on Root Device.
+1796806842.282154	         Starting systemd-modules-load.service - Load Kernel Modules...
+1796806842.286776	         Starting systemd-remount-fs.servic…unt Root and Kernel File Systems...
+1796806842.289808	         Starting systemd-udev-load-credent…Load udev Rules from Credentials...
+1796806842.292523	         Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+1796806842.294785	[  OK  ] Stopped systemd-volatile-root.serv…Enforce Volatile Root File Systems.
+1796806842.298028	[  OK  ] Started systemd-journald.service - Journal Service.
+1796806842.300300	[  OK  ] Mounted dev-hugepages.mount - Huge Pages File System.
+1796806842.302572	[  OK  ] Mounted dev-mqueue.mount - POSIX Message Queue File System.
+1796806842.304395	[  OK  ] Mounted sys-kernel-debug.mount - Kernel Debug File System.
+1796806842.306677	[  OK  ] Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+1796806842.308962	[  OK  ] Mounted tmp.mount - Temporary Directory /tmp.
+1796806842.310789	[  OK  ] Finished keyboard-setup.service - Set the console keyboard layout.
+1796806842.313092	[  OK  ] Finished kmod-static-nodes.service…Create List of Static Device Nodes.
+1796806842.315383	[  OK  ] Finished lvm2-monitor.service - Mo…using dmeventd or progress polling.
+1796806842.318136	[  OK  ] Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+1796806842.320434	[  OK  ] Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+1796806842.322735	[  OK  ] Finished systemd-modules-load.service - Load Kernel Modules.
+1796806842.325041	[  OK  ] Finished systemd-remount-fs.servic…mount Root and Kernel File Systems.
+1796806842.327811	[  OK  ] Finished systemd-udev-load-credent…- Load udev Rules from Credentials.
+1796806842.334100	         Starting multipathd.service - Devi…pper Multipath Device Controller...
+1796806842.341943	         Starting systemd-journal-flush.ser…sh Journal to Persistent Storage...
+1796806842.346642	         Starting systemd-random-seed.service - Load/Save OS Random Seed...
+1796806842.350132	         Starting systemd-sysctl.service - Apply Kernel Variables...
+1796806842.352875	         Starting systemd-tmpfiles-setup-de… Device Nodes in /dev gracefully...
+1796806842.355349	[  OK  ] Finished systemd-random-seed.service - Load/Save OS Random Seed.
+1796806842.358143	[  OK  ] Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+1796806842.361582	[  OK  ] Finished systemd-journal-flush.ser…lush Journal to Persistent Storage.
+1796806842.364382	[  OK  ] Started multipathd.service - Devic…Mapper Multipath Device Controller.
+1796806842.369637	[  OK  ] Finished systemd-sysctl.service - Apply Kernel Variables.
+1796806842.371996	[  OK  ] Finished systemd-tmpfiles-setup-de…ic Device Nodes in /dev gracefully.
+1796806842.375441	         Starting systemd-sysusers.service - Create System Users...
+1796806842.389142	[  OK  ] Finished systemd-sysusers.service - Create System Users.
+1796806842.392233	         Starting systemd-resolved.service - Network Name Resolution...
+1796806842.394626	         Starting systemd-tmpfiles-setup-de…eate Static Device Nodes in /dev...
+1796806842.406060	[  OK  ] Finished systemd-tmpfiles-setup-de…Create Static Device Nodes in /dev.
+1796806842.408458	[  OK  ] Reached target local-fs-pre.target…Preparation for Local File Systems.
+1796806842.410863	[  OK  ] Reached target local-fs.target - Local File Systems.
+1796806842.413082	[  OK  ] Listening on systemd-sysext.socket… System Extension Image Management.
+1796806842.415975	         Starting apparmor.service - Load AppArmor profiles...
+1796806842.418120	         Starting console-setup.service - Set console font and keymap...
+1796806842.428863	         Starting finalrd.service - Create …time dir for shutdown pivot root...
+1796806842.433161	         Starting netplan-configure.service - Netplan Backend Configuration...
+1796806842.436296	         Starting plymouth-read-write.servi…ymouth To Write Out Runtime Data...
+1796806842.440429	         Starting systemd-binfmt.service - Set Up Additional Binary Formats...
+1796806842.444913	         Starting systemd-tmpfiles-setup.se…ate System Files and Directories...
+1796806842.449660	         Starting systemd-udevd.service - R…ager for Device Events and Files...
+1796806842.452539	         Starting ufw.service - Uncomplicated firewall...
+1796806842.455052	[  OK  ] Started systemd-resolved.service - Network Name Resolution.
+1796806842.459407	[  OK  ] Finished finalrd.service - Create …untime dir for shutdown pivot root.
+1796806842.463101	[  OK  ] Finished plymouth-read-write.servi…Plymouth To Write Out Runtime Data.
+1796806842.466035	[  OK  ] Finished ufw.service - Uncomplicated firewall.
+1796806842.468148	[  OK  ] Finished systemd-tmpfiles-setup.se…reate System Files and Directories.
+1796806842.471908	[  OK  ] Reached target nss-lookup.target - Host and Network Name Lookups.
+1796806842.479605	         Starting ldconfig.service - Rebuild Dynamic Linker Cache...
+1796806842.483396	         Starting systemd-journal-catalog-u…ervice - Rebuild Journal Catalog...
+1796806842.500639	[  OK  ] Finished systemd-journal-catalog-u….service - Rebuild Journal Catalog.
+1796806842.535784	[  OK  ] Started systemd-udevd.service - Ru…anager for Device Events and Files.
+1796806842.539545	[  OK  ] Started systemd-ask-password-conso…equests to Console Directory Watch.
+1796806842.542015	[  OK  ] Reached target cryptsetup.target - Local Encrypted Volumes.
+1796806842.643435	[  OK  ] Finished netplan-configure.service - Netplan Backend Configuration.
+1796806842.645754	[  OK  ] Reached target network-pre.target - Preparation for Network.
+1796806842.648232	[  OK  ] Listening on systemd-networkd-reso…ork Management Resolve Hook Socket.
+1796806842.652728	         Starting systemd-networkd.service - Network Management...
+1796806842.704314	[  OK  ] Found device dev-tpmrm0.device - /dev/tpmrm0.
+1796806842.968215	[  OK  ] Finished ldconfig.service - Rebuild Dynamic Linker Cache.
+1796806843.074014	[  OK  ] Found device dev-tpm0.device - /dev/tpm0.
+1796806843.076127	[  OK  ] Reached target tpm2.target - Trusted Platform Module.
+1796806843.079015	[  OK  ] Listening on systemd-pcrextend.socket - TPM PCR Measurements.
+1796806843.081506	[  OK  ] Listening on systemd-pcrlock.socket - Make TPM PCR Policy.
+1796806843.083500	[  OK  ] Listening on systemd-rfkill.socket…ll Switch Status /dev/rfkill Watch.
+1796806843.086550	         Starting systemd-pcrmachine.servic…- TPM PCR Machine ID Measurement...
+1796806843.091310	         Starting systemd-pcrproduct.servic…TPM NvPCR Product ID Measurement...
+1796806843.096726	         Starting systemd-tpm2-setup-early.service - Early TPM SRK Setup...
+1796806843.101337	         Starting systemd-update-done.service - Update is Completed...
+1796806843.103946	[  OK  ] Finished systemd-pcrmachine.service - TPM PCR Machine ID Measurement.
+1796806843.110501	[  OK  ] Finished systemd-update-done.service - Update is Completed.
+1796806843.148629	[  OK  ] Finished systemd-pcrproduct.servic…- TPM NvPCR Product ID Measurement.
+1796806843.151657	[  OK  ] Finished console-setup.service - Set console font and keymap.
+1796806843.161715	         Mounting proc-sys-fs-binfmt_misc.m…cutable File Formats File System...
+1796806843.172782	[  OK  ] Mounted proc-sys-fs-binfmt_misc.mo…xecutable File Formats File System.
+1796806843.178479	[  OK  ] Finished systemd-binfmt.service - Set Up Additional Binary Formats.
+1796806843.181525	[  OK  ] Finished systemd-tpm2-setup-early.service - Early TPM SRK Setup.
+1796806843.185040	         Starting systemd-tpm2-setup.service - TPM SRK Setup...
+1796806843.223980	[  OK  ] Started systemd-networkd.service - Network Management.
+1796806843.226527	[  OK  ] Reached target network.target - Network.
+1796806843.229513	         Starting systemd-networkd-persiste…tent Storage in systemd-networkd...
+1796806843.233547	         Starting systemd-networkd-wait-onl… - Wait for Network to be Online...
+1796806843.236096	[  OK  ] Finished systemd-tpm2-setup.service - TPM SRK Setup.
+1796806843.247512	         Starting systemd-pcrnvdone.service…R NvPCR Initialization Separator...
+1796806843.264591	[  OK  ] Finished systemd-networkd-persiste…istent Storage in systemd-networkd.
+1796806843.267387	[  OK  ] Finished systemd-networkd-wait-onl…ce - Wait for Network to be Online.
+1796806843.269952	[  OK  ] Reached target network-online.target - Network is Online.
+1796806843.272518	[  OK  ] Reached target remote-fs-pre.targe…reparation for Remote File Systems.
+1796806843.275084	[  OK  ] Reached target remote-fs.target - Remote File Systems.
+1796806843.280313	         Starting blk-availability.service - Availability of block devices...
+1796806843.282884	[  OK  ] Finished systemd-pcrnvdone.service…PCR NvPCR Initialization Separator.
+1796806843.289733	[  OK  ] Finished blk-availability.service - Availability of block devices.
+1796806843.363165	[  OK  ] Finished apparmor.service - Load AppArmor profiles.
+1796806843.366548	         Starting snapd.apparmor.service - …iles managed internally by snapd...
+1796806843.389590	[  OK  ] Finished snapd.apparmor.service - …ofiles managed internally by snapd.
+1796806843.392461	[  OK  ] Reached target sysinit.target - System Initialization.
+1796806843.394020	[  OK  ] Started apt-daily.timer - Daily apt download activities.
+1796806843.396106	[  OK  ] Started apt-daily-upgrade.timer - …y apt upgrade and clean activities.
+1796806843.398187	[  OK  ] Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+1796806843.400269	[  OK  ] Started e2scrub_all.timer - Period…Metadata Check for All Filesystems.
+1796806843.402875	[  OK  ] Started fstrim.timer - Discard unused filesystem blocks once a week.
+1796806843.404962	[  OK  ] Started fwupd-refresh.timer - Refresh fwupd metadata regularly.
+1796806843.407054	[  OK  ] Started logrotate.timer - Daily rotation of log files.
+1796806843.408618	[  OK  ] Started man-db.timer - Daily man-db regeneration.
+1796806843.410713	[  OK  ] Started motd-news.timer - Message of the Day.
+1796806843.412284	[  OK  ] Started sysstat-collect.timer - Ru…y accounting tool every 10 minutes.
+1796806843.414382	[  OK  ] Started sysstat-rotate.timer - Rot…tem activity data file at midnight.
+1796806843.416484	[  OK  ] Started sysstat-summary.timer - Ge… of yesterday's process accounting.
+1796806843.418592	[  OK  ] Started systemd-tmpfiles-clean.tim…y Cleanup of Temporary Directories.
+1796806843.421232	[  OK  ] Started update-notifier-download.t…hat failed at package install time.
+1796806843.423340	[  OK  ] Started update-notifier-motd.timer… a new version of Ubuntu available.
+1796806843.425455	[  OK  ] Started xfs_scrub_all.timer - Peri…Metadata Check for All Filesystems.
+1796806843.427571	[  OK  ] Reached target boot-complete.target - Boot Completion Check.
+1796806843.429688	[  OK  ] Reached target paths.target - Path Units.
+1796806843.431283	[  OK  ] Reached target timers.target - Timer Units.
+1796806843.432872	[  OK  ] Listening on dbus.socket - D-Bus System Message Bus Socket.
+1796806843.435000	[  OK  ] Listening on iscsid.socket - Open-iSCSI iscsid Socket.
+1796806843.437732	         Starting lxd-installer.socket - He…er to install lxd snap on demand...
+1796806843.440692	[  OK  ] Listening on polkit-agent-helper.s…Authorization Manager Agent Helper.
+1796806843.443794	         Starting snapd.socket - Socket activation for snappy daemon...
+1796806843.447309	[  OK  ] Listening on ssh.socket - OpenBSD Secure Shell server socket.
+1796806843.449975	[  OK  ] Listening on sshd-unix-local.socke…temd-ssh-generator, AF_UNIX Local).
+1796806843.452641	[  OK  ] Listening on systemd-hostnamed.socket - Hostname Service Socket.
+1796806843.454252	[  OK  ] Listening on systemd-logind-varlin…er Login Management Varlink Socket.
+1796806843.456940	[  OK  ] Listening on uuidd.socket - UUID daemon activation socket.
+1796806843.459123	         Starting systemd-pcrphase-sysinit.…TPM PCR Barrier (Initialization)...
+1796806843.461804	[  OK  ] Listening on lxd-installer.socket …lper to install lxd snap on demand.
+1796806843.463957	[  OK  ] Listening on snapd.socket - Socket activation for snappy daemon.
+1796806843.466108	[  OK  ] Reached target sockets.target - Socket Units.
+1796806843.472997	[  OK  ] Finished systemd-pcrphase-sysinit.…- TPM PCR Barrier (Initialization).
+1796806843.475686	[  OK  ] Reached target basic.target - Basic System.
+1796806843.477945	         Starting apport.service - automatic crash report generation...
+1796806843.487953	         Starting chrony.service - chrony, an NTP client/server...
+1796806843.490606	[  OK  ] Started cron.service - Regular background program processing daemon.
+1796806843.498671	         Starting dbus.service - D-Bus System Message Bus...
+1796806843.501340	[  OK  ] Started dmesg.service - Save initial kernel messages after boot.
+1796806843.504513	         Starting dracut-shutdown.service -…store /run/initramfs on shutdown...
+1796806843.513998	         Starting e2scrub_reap.service - Re…ne ext4 Metadata Check Snapshots...
+1796806843.517279	         Starting multipathd-queueing.servi…nable queuing for multipath maps...
+1796806843.520981	         Starting networkd-dispatcher.servi…cher daemon for systemd-networkd...
+1796806843.526985	         Starting polkit.service - Authorization Manager...
+1796806843.529570	         Starting rsyslog.service - System Logging Service...
+1796806843.531744	[  OK  ] Reached target getty-pre.target - Preparation for Logins.
+1796806843.535328	         Starting snapd.seeded.service - Wait until snapd is fully seeded...
+1796806843.542329	         Starting snapd.service - Snap Daemon...
+1796806843.547315	         Starting svsm-sysext.service - Get… measured root hash and merge it...
+1796806843.552302	         Starting svsm-verifier-config.serv… the agent and the evidence loop...
+1796806843.555604	         Starting sysstat.service - Resets System Activity Logs...
+1796806843.562300	         Starting systemd-logind.service - User Login Management...
+1796806843.565843	         Starting systemd-pcrphase.service - TPM PCR Barrier (User)...
+1796806843.572716	         Starting udisks2.service - Disk Manager...
+1796806843.576129	[  OK  ] Finished dracut-shutdown.service - Restore /run/initramfs on shutdown.
+1796806843.580816	[  OK  ] Finished e2scrub_reap.service - Re…line ext4 Metadata Check Snapshots.
+1796806843.584997	[  OK  ] Finished multipathd-queueing.servi… Enable queuing for multipath maps.
+1796806843.588932	[  OK  ] Finished systemd-pcrphase.service - TPM PCR Barrier (User).
+1796806843.602906	         Starting systemd-user-sessions.service - Permit User Sessions...
+1796806843.615858	[  OK  ] Finished systemd-user-sessions.service - Permit User Sessions.
+1796806843.618622	[  OK  ] Started dbus.service - D-Bus System Message Bus.
+1796806843.632125	         Starting plymouth-quit-wait.servic…d until boot process finishes up...
+1796806843.638590	         Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+1796806843.644410	[  OK  ] Finished sysstat.service - Resets System Activity Logs.
+1796806843.648246	[  OK  ] Finished plymouth-quit-wait.servic…old until boot process finishes up.
+1796806843.655088	[  OK  ] Started serial-getty@ttyS0.service - Serial Getty on ttyS0.
+1796806843.662339	         Starting setvtrgb.service - Set console scheme...
+1796806843.674165	[  OK  ] Finished setvtrgb.service - Set console scheme.
+1796806843.676632	[  OK  ] Created slice system-getty.slice - Slice /system/getty.
+1796806843.687385	[  OK  ] Started getty@tty1.service - Getty on tty1.
+1796806843.689616	[  OK  ] Reached target getty.target - Login Prompts.
+1796806843.697163	[  OK  ] Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+1796806843.704410	[  OK  ] Started rsyslog.service - System Logging Service.
+1796806843.707210	[  OK  ] Finished svsm-verifier-config.serv…re the agent and the evidence loop.
+1796806843.715369	[  OK  ] Started keylime-push-agent.service…ime push-model agent (thesis test).
+1796806843.729699	[  OK  ] Started svsm-evidence.service - Ha…vidence to the verifier on request.
+1796806843.733887	[  OK  ] Started systemd-logind.service - User Login Management.
+1796806843.741691	[  OK  ] Started unattended-upgrades.service - Unattended Upgrades Shutdown.
+1796806843.773289	[  OK  ] Started chrony.service - chrony, an NTP client/server.
+1796806843.857950	[  OK  ] Started polkit.service - Authorization Manager.
+1796806843.862845	         Starting ModemManager.service - Modem Manager...
+1796806843.892304	[  OK  ] Started udisks2.service - Disk Manager.
+1796806844.498751	[  OK  ] Started networkd-dispatcher.servic…atcher daemon for systemd-networkd.
+1796806844.503677	[  OK  ] Finished apport.service - automatic crash report generation.
+1796806844.600008	[request-loop on CPU 0] WARN: SEV-SNP certificates not found. Make sure they were loaded from the host.
+1796806844.605667	[  OK  ] Started ModemManager.service - Modem Manager.
+1796806844.678864	[  OK  ] Started snapd.service - Snap Daemon.
+1796806844.685138	         Starting systemd-timedated.service - Time & Date Service...
+1796806844.718833	[  OK  ] Started systemd-timedated.service - Time & Date Service.
+1796806845.184410	[  OK  ] Finished snapd.seeded.service - Wait until snapd is fully seeded.
+1796806846.825395	[request-loop on CPU 0] WARN: SEV-SNP certificates not found. Make sure they were loaded from the host.
+1796806848.509209	]104\]104\[request-loop on CPU 0] WARN: SEV-SNP certificates not found. Make sure they were loaded from the host.
+1796806849.183239	]3008;start=17697a6c6801454aa57708cec4b2cfa0;user=root;hostname=ubuntu;machineid=a5d992998569449b84c03250f6d3764e;bootid=ada1412a6d8f44d2bff606454b189d85;pid=1293;pidfdid=4428;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=a78ee4b998c84dfab0d7f9d41bee4b57;type=service\P+q6E616D65\
+1796806850.526773	
+1796806850.528114	Ubuntu 26.04.1 LTS ubuntu ttyS0
+1796806850.528841	
+1796806850.528841	ubuntu login: 
+1796806850.734495	root
+1796806850.767446	Password:
+1796806850.967630	 
+1796806851.539986	[request-loop on CPU 0] WARN: SEV-SNP certificates not found. Make sure they were loaded from the host.
+1796806851.573960	Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-34-generic x86_64)
+1796806851.575437	
+1796806851.575468	 * Documentation:  https://docs.ubuntu.com
+1796806851.576510	 * Management:     https://landscape.canonical.com
+1796806851.577676	 * Support:        https://ubuntu.com/pro
+1796806851.578659	
+1796806851.578700	 System information as of Wed Dec  9 09:00:50 UTC 2026
+1796806851.579955	
+1796806851.579994	  System load:    0.66      Processes:               156
+1796806851.581312	  Usage of /home: unknown   Users logged in:         0
+1796806851.582555	  Memory usage:   7%        IPv4 address for enp0s4: 10.0.2.15
+1796806851.584003	  Swap usage:     0%        IPv6 address for enp0s4: fec0::5054:ff:fe12:3456
+1796806851.585760	
+1796806851.585796	Expanded Security Maintenance for Applications is not enabled.
+1796806851.587247	
+1796806851.587322	0 updates can be applied immediately.
+1796806851.588192	
+1796806851.588233	Enable ESM Apps to receive additional future security updates.
+1796806851.589685	See https://ubuntu.com/esm or run: sudo pro status
+1796806851.590863	
+1796806851.590902	
+1796806851.590989	The list of available updates is more than a week old.
+1796806851.592250	To check for new updates run: sudo apt update
+1796806851.593308	
+1796806851.593350	
+1796806851.593386	The programs included with the Ubuntu system are free software;
+1796806851.594854	the exact distribution terms for each program are described in the
+1796806851.596413	individual files in /usr/share/doc/*/copyright.
+1796806851.597511	
+1796806851.597552	Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+1796806851.599113	applicable law.
+1796806851.599477	
+1796806851.734365	]3008;start=a2db6dd07f5f4f7e93edaef6aa947f5d;user=root;hostname=ubuntu;machineid=a5d992998569449b84c03250f6d3764e;bootid=ada1412a6d8f44d2bff606454b189d85;pid=1293;pidfdid=4428;comm=login;targetuser=root;sessionid=1;type=session\]3008;start=ddd4b345-7f44-4ac1-ab38-8acbb15b16fc;machineid=a5d992998569449b84c03250f6d3764e;user=root;hostname=ubuntu;bootid=ada1412a-6d8f-44d2-bff6-06454b189d85;pid=00000000000000001705;type=shell;cwd=/root\root@ubuntu:~# 
+1796806852.002177	W=0; B=@@BE""GIN; E=@@E""ND; [ "$W" -gt 0 ] && timeout "$W" systemctl is-system-running --wait >/dev/null 2>&1; echo "$B"; echo "STATE $(systemctl is-system-running)"; echo "VMPL $(dmesg | grep -o "SNP running at VMPL[0-9]" | head -n1)"; echo "MGR $(systemctl show -p FirmwareTimestampMonotonic -p LoaderTimestampMonotonic -p InitRDTimestampMonotonic -p UserspaceTimestampMonotonic -p FinishTimestampMonotonic | paste -sd" ")"; for u in tpm2.target sysinit.target basic.target svsm-verifier-config.service keylime-push-agent.service svsm-evidence.service svsm-sysext.service serial-getty@ttyS0.service multi-user.target; do echo "UNIT $(systemctl show -p Id -p InactiveExitTimestampMonotonic -p ActiveEnterTimestampMonotonic -p Result $u | paste -sd" ")"; done; systemd-analyze 2>&1 | sed "s/^/SA /"; echo "$E"
+1796806852.019012	]3008;start=533bd71a-1a42-45a0-810d-74b941f60641;machineid=a5d992998569449b84c03250f6d3764e;user=root;hostname=ubuntu;bootid=ada1412a-6d8f-44d2-bff6-06454b189d85;pid=00000000000000001705;type=command;cwd=/root\@@BEGIN
+1796806852.030028	STATE starting
+1796806852.033674	VMPL SNP running at VMPL2
+1796806852.038676	MGR FirmwareTimestampMonotonic=0 LoaderTimestampMonotonic=0 InitRDTimestampMonotonic=2437330 UserspaceTimestampMonotonic=4641283 FinishTimestampMonotonic=0
+1796806852.047195	UNIT Id=tpm2.target InactiveExitTimestampMonotonic=6458904 ActiveEnterTimestampMonotonic=6458904
+1796806852.054831	UNIT Id=sysinit.target InactiveExitTimestampMonotonic=6774716 ActiveEnterTimestampMonotonic=6774716
+1796806852.061824	UNIT Id=basic.target InactiveExitTimestampMonotonic=6858154 ActiveEnterTimestampMonotonic=6858154
+1796806852.069757	UNIT Id=svsm-verifier-config.service InactiveExitTimestampMonotonic=6935062 ActiveEnterTimestampMonotonic=7089487 Result=success
+1796806852.077784	UNIT Id=keylime-push-agent.service InactiveExitTimestampMonotonic=7098099 ActiveEnterTimestampMonotonic=7098099 Result=success
+1796806852.085966	UNIT Id=svsm-evidence.service InactiveExitTimestampMonotonic=7112417 ActiveEnterTimestampMonotonic=7112417 Result=success
+1796806852.093845	UNIT Id=svsm-sysext.service InactiveExitTimestampMonotonic=6930052 ActiveEnterTimestampMonotonic=0 Result=success
+1796806852.102011	UNIT Id=serial-getty@ttyS0.service InactiveExitTimestampMonotonic=7037784 ActiveEnterTimestampMonotonic=7037784 Result=success
+1796806852.109591	UNIT Id=multi-user.target InactiveExitTimestampMonotonic=0 ActiveEnterTimestampMonotonic=0
+1796806852.115777	SA Bootup is not yet finished (org.freedesktop.systemd1.Manager.FinishTimestampMonotonic=0).
+1796806852.117836	SA Please try again later.
+1796806852.118548	SA Hint: Use 'systemctl list-jobs' to see active jobs
+1796806852.119992	@@END
+1796806852.120245	QEMU: Terminated
+1796806852.120245	

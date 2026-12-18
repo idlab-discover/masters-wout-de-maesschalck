@@ -10,10 +10,24 @@
 __pycache__/
 keylime-state/
 keylime-venv/
-svsm-guest/*
-!svsm-guest/01-netcfg.yaml
+svsm-guest/
 svsm-check/runs/
 svsm-check/kbs-runs/
 svsm-check/attestd-state.json
 logs/
 local.env
+# third-party checkouts and builds live next to the code (see docs/INSTALL.md)
+edk2/
+igvm/
+keylime/
+qemu/
+qemu-v71/
+rust-keylime/
+svsm/
+svsm-v71/
+release-fw/
+bench/*.fifo
+*.bak*
+*.pre-*
+bench/figures/
+svsm-check/certs/

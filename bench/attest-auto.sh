@@ -1,13 +1,6 @@
 #!/bin/bash
-# attest-auto.sh -- E27: run the enrollment gate the moment the agent is registered, and log times.
-#
-# In the earlier runs the gate was started by hand, so "boot -> key released" contained a human.
-# Here a loop watches the registrar's database (read-only, every 0.2 s) and starts
-# gate-enroll.sh as soon as the agent's row is active (credential activation done). The gate
-# itself is unchanged. Every line of the log is "<event> <host epoch> [details]".
-#
-# Usage:   attest-auto.sh LOGFILE      (started by run-series.sh before the VM is launched)
-# Settings: UUID, REGDB, GATE, MAXWAIT (s, default 600)
+# attest-auto.sh: E28, starts gate-enroll.sh the moment the agent's registrar row is active and logs
+# "<event> <host epoch> [details]" lines. Usage: attest-auto.sh LOGFILE   Settings: UUID REGDB GATE MAXWAIT (600)
 set -uo pipefail
 LOG="${1:?usage: attest-auto.sh LOGFILE}"
 UUID="${UUID:-d432fbb3-d2f1-4a97-9ef7-75bd81c00000}"

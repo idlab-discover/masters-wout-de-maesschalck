@@ -1,28 +1,12 @@
 #!/bin/bash
-# =============================================================================
-# launch-vm-plain.sh -- E27 BASELINE ONLY: the same guest as launch-vm.sh, as an ORDINARY KVM VM:
-# no SEV-SNP (no memory encryption, no launch measurement), no SVSM, no vTPM.
-#
-# What is the same as launch-vm.sh: the QEMU binary, -cpu, memory backend and size, vCPUs,
-# the SNP policy (0x30000, which the IGVM file sets for the SVSM launch), the three disks,
-# virtio, slirp, the debug port and the serial console. And the firmware: OVMF_FD must be the
-# OVMF.fd that was packed into coconut-qemu.igvm, so the only difference is the SVSM layer.
-# What differs from launch-vm-nosvsm.sh: no confidential-guest-support and no sev-snp-guest object;
-# the rest (OVMF_FD, the ESP esp-nosvsm.img with systemd.tpm2_wait=0, disks, memory) is the same,
-# so normal VM vs cVM vs cVM + SVSM differ only in the confidential-computing layers.
-#
-# This launch cannot be attested by our chain: there is no vTPM, the agent is skipped and the
-# KBS never releases the key. It exists only to measure what the SVSM costs at boot.
-#
-# Usage:   OVMF_FD=/path/to/OVMF.fd launch-vm-plain.sh
-# Settings: OVMF_FD (required), NOSVSM_ESP, QEMU, IGVM_LIBDIR, MEM, SMP (as launch-vm.sh; no host port
-#           forwarded into the guest since 2026-12-04)
-# =============================================================================
+# launch-vm-plain.sh: E28 baseline only. The guest of launch-vm.sh as an ordinary KVM VM (no SEV-SNP, no SVSM, no
+# vTPM), with the same QEMU, CPU, memory, disks and OVMF build (OVMF_FD). Cannot be attested.
+# Usage: OVMF_FD=/path/to/OVMF.fd launch-vm-plain.sh   Settings: OVMF_FD NOSVSM_ESP QEMU IGVM_LIBDIR MEM SMP
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SVSM_TEST="${SVSM_TEST:-$(dirname "$HERE")}"
 # shellcheck source=/dev/null
-. "$SVSM_TEST/common.sh"
+. "$SVSM_TEST/scripts/common.sh"
 
 QEMU="${QEMU:-$HOME/bin/qemu-svsm-v71/bin/qemu-system-x86_64}"
 IGVM_LIBDIR="${IGVM_LIBDIR:-$HOME/igvminst/lib/x86_64-linux-gnu}"
@@ -40,9 +24,7 @@ done
 
 net=()
 if LD_LIBRARY_PATH="$IGVM_LIBDIR" "$QEMU" -netdev help 2>/dev/null | grep -qw user; then
-    # No iommu_platform=on here (2026-11-21: QEMU refused it, "VIRTIO_F_IOMMU_PLATFORM was supported by
-    # neither legacy nor transitional device"). The flag tells the guest to send device DMA through the
-    # DMA API (bounce buffers in shared memory), which a CVM needs and an ordinary VM does not use.
+    # No iommu_platform=on: QEMU refuses it here, and only a CVM needs DMA through bounce buffers.
     # shellcheck disable=SC2054  # commas are part of QEMU's option syntax
     net=(-netdev "user,id=net0"
          -device virtio-net-pci,netdev=net0,romfile=)

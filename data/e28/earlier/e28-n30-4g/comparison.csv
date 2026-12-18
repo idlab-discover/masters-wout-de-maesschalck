@@ -1,0 +1,25 @@
+metric,description,from,to,mean_from,mean_to,diff_mean,se_diff,ci95_low,ci95_high,welch_df,diff_median
+firmware,firmware start -> kernel entry (est.),plain,nosvsm,3.2491,7.8784,4.6292,0.0208,4.5877,4.6708,57.6182,4.6412
+firmware,firmware start -> kernel entry (est.),nosvsm,svsm,7.8784,13.6527,5.7744,0.0348,5.7047,5.8441,42.0680,5.7974
+firmware,firmware start -> kernel entry (est.),plain,svsm,3.2491,13.6527,10.4036,0.0343,10.3342,10.4730,40.2690,10.4386
+pre_kernel,QEMU exec -> kernel entry (est.),plain,nosvsm,3.2491,7.8784,4.6292,0.0208,4.5877,4.6708,57.6182,4.6412
+pre_kernel,QEMU exec -> kernel entry (est.),nosvsm,svsm,7.8784,16.9014,9.0230,0.0370,8.9483,9.0977,40.4607,9.0213
+pre_kernel,QEMU exec -> kernel entry (est.),plain,svsm,3.2491,16.9014,13.6522,0.0365,13.5785,13.7260,38.8470,13.6625
+kernel,kernel entry -> 'Run /init' (printk),plain,nosvsm,1.1284,2.3930,1.2646,0.0149,1.2349,1.2944,48.6191,1.2674
+kernel,kernel entry -> 'Run /init' (printk),nosvsm,svsm,2.3930,2.9684,0.5753,0.0163,0.5428,0.6078,55.6903,0.5630
+kernel,kernel entry -> 'Run /init' (printk),plain,svsm,1.1284,2.9684,1.8400,0.0129,1.8141,1.8658,54.3604,1.8304
+to_login,QEMU exec -> login prompt,plain,nosvsm,15.8447,22.0211,6.1764,0.0252,6.1260,6.2269,56.5046,6.2042
+to_login,QEMU exec -> login prompt,nosvsm,svsm,22.0211,31.5047,9.4836,0.1056,9.2680,9.6993,30.9866,9.6755
+to_login,QEMU exec -> login prompt,plain,svsm,15.8447,31.5047,15.6601,0.1051,15.4454,15.8747,30.4314,15.8797
+g_initrd,guest: initrd start -> switch root (systemd),plain,nosvsm,2.1913,2.2233,0.0320,0.0051,0.0218,0.0421,50.8118,0.0286
+g_initrd,guest: initrd start -> switch root (systemd),nosvsm,svsm,2.2233,2.2470,0.0237,0.0080,0.0078,0.0396,48.4333,0.0177
+g_initrd,guest: initrd start -> switch root (systemd),plain,svsm,2.1913,2.2470,0.0556,0.0073,0.0408,0.0705,38.8152,0.0463
+mono_offset,printk clock - systemd monotonic clock (s),plain,nosvsm,0.2770,0.3562,0.0792,0.0045,0.0701,0.0883,41.5571,0.0697
+mono_offset,printk clock - systemd monotonic clock (s),nosvsm,svsm,0.3562,0.5190,0.1628,0.0072,0.1484,0.1772,51.6705,0.1593
+mono_offset,printk clock - systemd monotonic clock (s),plain,svsm,0.2770,0.5190,0.2420,0.0062,0.2294,0.2545,35.2841,0.2290
+debugcon_kib,debug-port output (KiB),plain,nosvsm,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,58.0000,0.0000
+debugcon_kib,debug-port output (KiB),nosvsm,svsm,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,58.0000,0.0000
+debugcon_kib,debug-port output (KiB),plain,svsm,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,58.0000,0.0000
+console_kib,serial console output (KiB),plain,nosvsm,192.8220,192.9412,0.1192,0.0898,-0.0604,0.2988,57.9157,0.1230
+console_kib,serial console output (KiB),nosvsm,svsm,192.9412,204.8299,11.8887,0.0851,11.7185,12.0588,56.6181,11.8638
+console_kib,serial console output (KiB),plain,svsm,192.8220,204.8299,12.0079,0.0832,11.8414,12.1744,57.1931,11.9868

@@ -1,0 +1,137 @@
+== run-series svsm N=1 2026-11-21T16:33:31Z host cc-education1 kernel 7.1.0-svsm+
+   MEM=8G OVMF_FD=/home/wout/svsm_test/OVMF_COCONUT.fd GUEST_WAIT=300 SSH_PORT=2222
+fb878fe9f53f5cac671a4ba4ab5d6fa6290c0fece7228ff36bd8de5ae785589a  /home/wout/svsm_test/launch-vm.sh
+4877132886d66637fbf7b12312b238f1faf85f2359524ed75b966e63e1276c08  /home/wout/svsm_test/bench/launch-vm-nosvsm.sh
+e982be89debba9bd1b08fbd1612d89f80d7862dc3bca74d4536166aefea368fa  /home/wout/svsm_test/bench/launch-vm-plain.sh
+626e97f482fd7e28f5e2a07f4b6f1059eab0ed861a35b805916a65058141bfa9  /home/wout/svsm_test/svsm-guest/esp-verity.img
+0821ccaf7b91590456991fc9ab78ce9af1c7f94035f0e4cdfe43d130d4d1e8cf  /home/wout/svsm_test/svsm-guest/rootfs.img
+fc49de47f6a111ca41e1e85f9b40b5ffeeb489e715746b55a4d533f7b68d54fd  /home/wout/svsm_test/bench/esp-nosvsm.img
+ad081121a0245f16427184fac821344bbe24faf2d350bc65daf80b88cb9dda39  /home/wout/svsm_test/OVMF_COCONUT.fd
+== boot 1 (/home/wout/svsm_test/logs/e27-mem8g/svsm-01) 16:33:32
+   attest-auto exit 0
+   boot 1 ok
+== done; analyse: python3 /home/wout/svsm_test/bench/analyse.py /home/wout/svsm_test/logs/e27-mem8g
+== run-series svsm N=10 2026-11-21T16:34:25Z host cc-education1 kernel 7.1.0-svsm+
+   MEM=8G OVMF_FD=/home/wout/svsm_test/OVMF_COCONUT.fd GUEST_WAIT=300 SSH_PORT=2222
+fb878fe9f53f5cac671a4ba4ab5d6fa6290c0fece7228ff36bd8de5ae785589a  /home/wout/svsm_test/launch-vm.sh
+4877132886d66637fbf7b12312b238f1faf85f2359524ed75b966e63e1276c08  /home/wout/svsm_test/bench/launch-vm-nosvsm.sh
+e982be89debba9bd1b08fbd1612d89f80d7862dc3bca74d4536166aefea368fa  /home/wout/svsm_test/bench/launch-vm-plain.sh
+51b864c533f24cd8eeba622679b7003a763e4e9e56d247b1990041ee0db9916e  /home/wout/svsm_test/svsm-guest/esp-verity.img
+0821ccaf7b91590456991fc9ab78ce9af1c7f94035f0e4cdfe43d130d4d1e8cf  /home/wout/svsm_test/svsm-guest/rootfs.img
+fc49de47f6a111ca41e1e85f9b40b5ffeeb489e715746b55a4d533f7b68d54fd  /home/wout/svsm_test/bench/esp-nosvsm.img
+ad081121a0245f16427184fac821344bbe24faf2d350bc65daf80b88cb9dda39  /home/wout/svsm_test/OVMF_COCONUT.fd
+== boot 2 (/home/wout/svsm_test/logs/e27-mem8g/svsm-02) 16:34:25
+   attest-auto exit 0
+   boot 2 ok
+== boot 3 (/home/wout/svsm_test/logs/e27-mem8g/svsm-03) 16:35:12
+   attest-auto exit 0
+   boot 3 ok
+== boot 4 (/home/wout/svsm_test/logs/e27-mem8g/svsm-04) 16:36:00
+   attest-auto exit 0
+   boot 4 ok
+== boot 5 (/home/wout/svsm_test/logs/e27-mem8g/svsm-05) 16:36:47
+   attest-auto exit 0
+   boot 5 ok
+== boot 6 (/home/wout/svsm_test/logs/e27-mem8g/svsm-06) 16:37:34
+   attest-auto exit 0
+   boot 6 ok
+== boot 7 (/home/wout/svsm_test/logs/e27-mem8g/svsm-07) 16:38:21
+   attest-auto exit 0
+   boot 7 ok
+== boot 8 (/home/wout/svsm_test/logs/e27-mem8g/svsm-08) 16:39:08
+   attest-auto exit 0
+   boot 8 ok
+== boot 9 (/home/wout/svsm_test/logs/e27-mem8g/svsm-09) 16:39:55
+   attest-auto exit 0
+   boot 9 ok
+== boot 10 (/home/wout/svsm_test/logs/e27-mem8g/svsm-10) 16:40:42
+   attest-auto exit 0
+   boot 10 ok
+== boot 11 (/home/wout/svsm_test/logs/e27-mem8g/svsm-11) 16:41:28
+   attest-auto exit 0
+   boot 11 ok
+== done; analyse: python3 /home/wout/svsm_test/bench/analyse.py /home/wout/svsm_test/logs/e27-mem8g
+== run-series nosvsm N=1 2026-11-21T16:42:16Z host cc-education1 kernel 7.1.0-svsm+
+   MEM=8G OVMF_FD=/home/wout/svsm_test/OVMF_COCONUT.fd GUEST_WAIT=0 SSH_PORT=2222
+fb878fe9f53f5cac671a4ba4ab5d6fa6290c0fece7228ff36bd8de5ae785589a  /home/wout/svsm_test/launch-vm.sh
+4877132886d66637fbf7b12312b238f1faf85f2359524ed75b966e63e1276c08  /home/wout/svsm_test/bench/launch-vm-nosvsm.sh
+e982be89debba9bd1b08fbd1612d89f80d7862dc3bca74d4536166aefea368fa  /home/wout/svsm_test/bench/launch-vm-plain.sh
+e79e56ce2913daf9afd741cfaa01ccc30adc013e46e892740fb8eb8cf8d04567  /home/wout/svsm_test/svsm-guest/esp-verity.img
+0821ccaf7b91590456991fc9ab78ce9af1c7f94035f0e4cdfe43d130d4d1e8cf  /home/wout/svsm_test/svsm-guest/rootfs.img
+fc49de47f6a111ca41e1e85f9b40b5ffeeb489e715746b55a4d533f7b68d54fd  /home/wout/svsm_test/bench/esp-nosvsm.img
+ad081121a0245f16427184fac821344bbe24faf2d350bc65daf80b88cb9dda39  /home/wout/svsm_test/OVMF_COCONUT.fd
+== boot 1 (/home/wout/svsm_test/logs/e27-mem8g/nosvsm-01) 16:42:17
+   boot 1 ok
+== done; analyse: python3 /home/wout/svsm_test/bench/analyse.py /home/wout/svsm_test/logs/e27-mem8g
+== run-series nosvsm N=10 2026-11-21T16:42:53Z host cc-education1 kernel 7.1.0-svsm+
+   MEM=8G OVMF_FD=/home/wout/svsm_test/OVMF_COCONUT.fd GUEST_WAIT=0 SSH_PORT=2222
+fb878fe9f53f5cac671a4ba4ab5d6fa6290c0fece7228ff36bd8de5ae785589a  /home/wout/svsm_test/launch-vm.sh
+4877132886d66637fbf7b12312b238f1faf85f2359524ed75b966e63e1276c08  /home/wout/svsm_test/bench/launch-vm-nosvsm.sh
+e982be89debba9bd1b08fbd1612d89f80d7862dc3bca74d4536166aefea368fa  /home/wout/svsm_test/bench/launch-vm-plain.sh
+e79e56ce2913daf9afd741cfaa01ccc30adc013e46e892740fb8eb8cf8d04567  /home/wout/svsm_test/svsm-guest/esp-verity.img
+0821ccaf7b91590456991fc9ab78ce9af1c7f94035f0e4cdfe43d130d4d1e8cf  /home/wout/svsm_test/svsm-guest/rootfs.img
+64aeee60bf8c99dc4e612695e7d125b6b9325c3daf825f1e13e152a654a9430c  /home/wout/svsm_test/bench/esp-nosvsm.img
+ad081121a0245f16427184fac821344bbe24faf2d350bc65daf80b88cb9dda39  /home/wout/svsm_test/OVMF_COCONUT.fd
+== boot 2 (/home/wout/svsm_test/logs/e27-mem8g/nosvsm-02) 16:42:53
+   boot 2 ok
+== boot 3 (/home/wout/svsm_test/logs/e27-mem8g/nosvsm-03) 16:43:29
+   boot 3 ok
+== boot 4 (/home/wout/svsm_test/logs/e27-mem8g/nosvsm-04) 16:44:04
+   boot 4 ok
+== boot 5 (/home/wout/svsm_test/logs/e27-mem8g/nosvsm-05) 16:44:40
+   boot 5 ok
+== boot 6 (/home/wout/svsm_test/logs/e27-mem8g/nosvsm-06) 16:45:16
+   boot 6 ok
+== boot 7 (/home/wout/svsm_test/logs/e27-mem8g/nosvsm-07) 16:45:51
+   boot 7 ok
+== boot 8 (/home/wout/svsm_test/logs/e27-mem8g/nosvsm-08) 16:46:26
+   boot 8 ok
+== boot 9 (/home/wout/svsm_test/logs/e27-mem8g/nosvsm-09) 16:47:02
+   boot 9 ok
+== boot 10 (/home/wout/svsm_test/logs/e27-mem8g/nosvsm-10) 16:47:38
+   boot 10 ok
+== boot 11 (/home/wout/svsm_test/logs/e27-mem8g/nosvsm-11) 16:48:14
+   boot 11 ok
+== done; analyse: python3 /home/wout/svsm_test/bench/analyse.py /home/wout/svsm_test/logs/e27-mem8g
+== run-series plain N=1 2026-11-21T16:48:49Z host cc-education1 kernel 7.1.0-svsm+
+   MEM=8G OVMF_FD=/home/wout/svsm_test/OVMF_COCONUT.fd GUEST_WAIT=0 SSH_PORT=2222
+fb878fe9f53f5cac671a4ba4ab5d6fa6290c0fece7228ff36bd8de5ae785589a  /home/wout/svsm_test/launch-vm.sh
+4877132886d66637fbf7b12312b238f1faf85f2359524ed75b966e63e1276c08  /home/wout/svsm_test/bench/launch-vm-nosvsm.sh
+e982be89debba9bd1b08fbd1612d89f80d7862dc3bca74d4536166aefea368fa  /home/wout/svsm_test/bench/launch-vm-plain.sh
+e79e56ce2913daf9afd741cfaa01ccc30adc013e46e892740fb8eb8cf8d04567  /home/wout/svsm_test/svsm-guest/esp-verity.img
+0821ccaf7b91590456991fc9ab78ce9af1c7f94035f0e4cdfe43d130d4d1e8cf  /home/wout/svsm_test/svsm-guest/rootfs.img
+ae1c4a3d3ae4a39d3bcc2cd6e41ffeb31684e5032fbdb16169cbadb3649ab107  /home/wout/svsm_test/bench/esp-nosvsm.img
+ad081121a0245f16427184fac821344bbe24faf2d350bc65daf80b88cb9dda39  /home/wout/svsm_test/OVMF_COCONUT.fd
+== boot 1 (/home/wout/svsm_test/logs/e27-mem8g/plain-01) 16:48:50
+   boot 1 ok
+== done; analyse: python3 /home/wout/svsm_test/bench/analyse.py /home/wout/svsm_test/logs/e27-mem8g
+== run-series plain N=10 2026-11-21T16:49:15Z host cc-education1 kernel 7.1.0-svsm+
+   MEM=8G OVMF_FD=/home/wout/svsm_test/OVMF_COCONUT.fd GUEST_WAIT=0 SSH_PORT=2222
+fb878fe9f53f5cac671a4ba4ab5d6fa6290c0fece7228ff36bd8de5ae785589a  /home/wout/svsm_test/launch-vm.sh
+4877132886d66637fbf7b12312b238f1faf85f2359524ed75b966e63e1276c08  /home/wout/svsm_test/bench/launch-vm-nosvsm.sh
+e982be89debba9bd1b08fbd1612d89f80d7862dc3bca74d4536166aefea368fa  /home/wout/svsm_test/bench/launch-vm-plain.sh
+e79e56ce2913daf9afd741cfaa01ccc30adc013e46e892740fb8eb8cf8d04567  /home/wout/svsm_test/svsm-guest/esp-verity.img
+0821ccaf7b91590456991fc9ab78ce9af1c7f94035f0e4cdfe43d130d4d1e8cf  /home/wout/svsm_test/svsm-guest/rootfs.img
+f010c80b3ee7a57ad40fade7a39c74976795dd98e30f9f9a8193fae29cd2f884  /home/wout/svsm_test/bench/esp-nosvsm.img
+ad081121a0245f16427184fac821344bbe24faf2d350bc65daf80b88cb9dda39  /home/wout/svsm_test/OVMF_COCONUT.fd
+== boot 2 (/home/wout/svsm_test/logs/e27-mem8g/plain-02) 16:49:15
+   boot 2 ok
+== boot 3 (/home/wout/svsm_test/logs/e27-mem8g/plain-03) 16:49:40
+   boot 3 ok
+== boot 4 (/home/wout/svsm_test/logs/e27-mem8g/plain-04) 16:50:05
+   boot 4 ok
+== boot 5 (/home/wout/svsm_test/logs/e27-mem8g/plain-05) 16:50:29
+   boot 5 ok
+== boot 6 (/home/wout/svsm_test/logs/e27-mem8g/plain-06) 16:50:54
+   boot 6 ok
+== boot 7 (/home/wout/svsm_test/logs/e27-mem8g/plain-07) 16:51:19
+   boot 7 ok
+== boot 8 (/home/wout/svsm_test/logs/e27-mem8g/plain-08) 16:51:44
+   boot 8 ok
+== boot 9 (/home/wout/svsm_test/logs/e27-mem8g/plain-09) 16:52:09
+   boot 9 ok
+== boot 10 (/home/wout/svsm_test/logs/e27-mem8g/plain-10) 16:52:34
+   boot 10 ok
+== boot 11 (/home/wout/svsm_test/logs/e27-mem8g/plain-11) 16:52:58
+   boot 11 ok
+== done; analyse: python3 /home/wout/svsm_test/bench/analyse.py /home/wout/svsm_test/logs/e27-mem8g

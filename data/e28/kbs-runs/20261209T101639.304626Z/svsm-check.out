@@ -1,0 +1,30 @@
+-- 1. AMD certificate chain
+OK   ARK pinned                   1F:08:41:61:A4:4B:B6:D9… (reference.json ark_sha256)
+OK   ARK self-signed              CN=ARK-Turin
+OK   ASK signed by ARK            CN=SEV-Turin
+OK   VCEK signed by ASK           CN=SEV-VCEK
+OK   certificates in validity     notBefore <= now <= notAfter
+-- 2. VCEK issued for this chip and this TCB
+OK   VCEK TCB == reported TCB     fmc=1 bl=1 tee=1 snp=4 ucode=82
+OK   VCEK hwID == chip ID         report d33669b55329ddc4 / cert d33669b55329ddc4
+-- 3. report signature
+OK   report signed by VCEK        ECDSA P-384 / SHA-384 over bytes 0x000-0x29F
+-- 4. what the hardware vouches for (reference values)
+OK   report version >= 3          version 5 (Turin needs v3+)
+OK   signature algorithm          1 (1 = ECDSA P-384 SHA-384)
+OK   VMPL == 0 (made by the SVSM) VMPL 0
+OK   policy: debug off            policy 0x30000
+OK   policy: no migration agent   MIGRATE_MA=0
+OK   measurement allowed          88bc7fe26e378b2b286b8e86…
+OK   TCB >= minimum               fmc>=1, bl>=1, tee>=1, snp>=4, ucode>=82
+OK   chip ID allow-listed         d33669b55329ddc4
+-- 5. freshness and binding of the manifest
+OK   nonce is 64 bytes            64 bytes (chosen by the verifier)
+OK   REPORT_DATA == sha512(n||m)  binds this manifest to this report, and the report to our nonce
+-- 6. the vTPM EK in the manifest
+OK   manifest well-formed         2 entries: vTPM, UEFI vars
+OK   vTPM entry present           314 bytes
+     (info) UEFI var store: version 0, persistent=0, secure boot=0, db update=0
+-- 7. the link to Keylime
+OK   manifest EK == Keylime's EK  sha256 0e98abc3cec83ab7… (314 bytes)
+== PASS: this EK belongs to a vTPM in an SVSM on a genuine AMD chip

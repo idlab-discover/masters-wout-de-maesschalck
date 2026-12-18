@@ -1,18 +1,9 @@
 #!/bin/bash
-# run-series.sh -- E27: boot the CVM N times in a row and log the timings of every boot.
-#
-#   run-series.sh svsm   N    the attested configuration (launch-vm.sh, unchanged): before each boot
-#                             the previous agent is deleted (runbook B2), attest-auto.sh runs the gate
-#                             as soon as the agent registers, the guest waits until svsm-sysext is
-#                             done (key released, merged), then QEMU is quit.
-#   run-series.sh plain N     an ordinary KVM VM: launch-vm-plain.sh (same guest, no SEV-SNP, no SVSM).
-#   run-series.sh nosvsm N    the baseline: launch-vm-nosvsm.sh (same guest, no SVSM, OVMF_FD needed);
-#                             the guest block is taken right after login, then QEMU is quit.
-#
-# Needs for "svsm": the Keylime verifier + registrar and the KBS running (runbook B1, B2b).
-# Output: $OUT/<label>-NN.{console.tsv,debugcon.tsv,meta.json[,attest.log]}; then analyse.py.
-# Settings: OUT (default ~/svsm_test/logs/e27-<date>), OVMF_FD (nosvsm), MEM, GUEST_WAIT (svsm, 300),
-#           TIMEOUT (per boot, 900), PAUSE (s between boots, 5), START (first index, 1)
+# run-series.sh: E28, N boots of one configuration in a row with per-boot timing logs.
+#   svsm N    the attested configuration (agent deleted first, attest-auto.sh runs the gate, waits for the sysext)
+#   plain N   ordinary KVM VM;   nosvsm N   SEV-SNP without SVSM (OVMF_FD needed)
+# Needs for svsm: verifier, registrar and KBS running. Output: $OUT/<label>-NN.*, then analyse.py.
+# Settings: OUT, OVMF_FD, MEM, GUEST_WAIT (300), TIMEOUT (900), PAUSE (5), START (1)
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SVSM_TEST="${SVSM_TEST:-$(dirname "$HERE")}"
@@ -26,9 +17,7 @@ START="${START:-1}"
 U=d432fbb3-d2f1-4a97-9ef7-75bd81c00000
 mkdir -p "$OUT"
 
-# The launchers forward a host port to the guest's port 22 (slirp). If that port is taken (another
-# VM on this shared host), QEMU exits at once ("Could not set up host forwarding rule"): seen
-# 2026-11-21 with 2222. Pick the first free port from 2222 on unless SSH_PORT is set.
+# Free-port search from before the port forward was removed (2026-12-04); no longer needed, kept as measured.
 port_busy() { ss -Hltn | awk '{print $4}' | grep -q ":$1\$"; }
 if [[ -z "${SSH_PORT:-}" ]]; then
     for p in $(seq 2222 2299); do port_busy "$p" || { SSH_PORT=$p; break; }; done
@@ -37,7 +26,7 @@ fi
 port_busy "$SSH_PORT" && { echo "port $SSH_PORT is in use (slirp forward); set SSH_PORT to a free one"; exit 2; }
 
 case "$LABEL" in
-    svsm)   LAUNCH=("$SVSM_TEST/launch-vm.sh"); WAIT="$GUEST_WAIT" ;;
+    svsm)   LAUNCH=("$SVSM_TEST/scripts/launch-vm.sh"); WAIT="$GUEST_WAIT" ;;
     nosvsm) LAUNCH=("$HERE/launch-vm-nosvsm.sh"); WAIT=0
             [[ -n "${OVMF_FD:-}" ]] || { echo "set OVMF_FD for the nosvsm series"; exit 2; } ;;
     plain)  LAUNCH=("$HERE/launch-vm-plain.sh"); WAIT=0
@@ -53,7 +42,7 @@ if [[ "$LABEL" == svsm ]]; then
 fi
 { echo "== run-series $LABEL N=$N $(date -u +%FT%TZ) host $(hostname) kernel $(uname -r)"
   echo "   MEM=${MEM:-4G} OVMF_FD=${OVMF_FD:-} GUEST_WAIT=$WAIT SSH_PORT=$SSH_PORT"
-  sha256sum "$SVSM_TEST/launch-vm.sh" "$HERE/launch-vm-nosvsm.sh" "$HERE/launch-vm-plain.sh" "$SVSM_TEST/svsm-guest/esp-verity.img" \
+  sha256sum "$SVSM_TEST/scripts/launch-vm.sh" "$HERE/launch-vm-nosvsm.sh" "$HERE/launch-vm-plain.sh" "$SVSM_TEST/svsm-guest/esp-verity.img" \
             "$SVSM_TEST/svsm-guest/rootfs.img" "$HERE/esp-nosvsm.img" ${OVMF_FD:+"$OVMF_FD"} 2>/dev/null; } | tee -a "$OUT/series.log"
 
 for ((i = START; i < START + N; i++)); do
@@ -67,9 +56,7 @@ for ((i = START; i < START + N; i++)); do
         "$HERE/attest-auto.sh" "$P.attest.log" &
         AP=$!
     fi
-    # bootlog.py runs as root: the launcher's own "sudo" then needs no password inside bootlog's
-    # pseudo-terminal (sudo's ticket belongs to THIS terminal). HOME stays yours, so the launchers
-    # find ~/bin/qemu-svsm-v71 and ~/igvminst as usual; the output files are chowned back to you.
+    # bootlog.py runs as root so the launcher's sudo needs no password in its pseudo-terminal; HOME stays yours.
     sudo env HOME="$HOME" QEMU="$HERE/qemu-stamp.sh" SSH_PORT="$SSH_PORT" ${OVMF_FD:+OVMF_FD="$OVMF_FD"} ${MEM:+MEM="$MEM"} \
         python3 -I "$HERE/bootlog.py" --out "$P" --debugcon-fifo "$HERE/debugcon.fifo" \
         --login root:toor --guest-wait "$WAIT" --quit --timeout "$TIMEOUT" -- "${LAUNCH[@]}" < /dev/null
@@ -78,8 +65,7 @@ for ((i = START; i < START + N; i++)); do
         kill "$AP" 2>/dev/null; pkill -f "$SVSM_TEST/svsm-check/fileserver.py" 2>/dev/null
         wait "$AP" 2>/dev/null; echo "   attest-auto exit $?" | tee -a "$OUT/series.log"
     fi
-    # A boot only counts if the harness got the guest block (login worked, guest answered).
-    # Anything else (QEMU exited early, timeout) stops the series instead of producing N empty runs.
+    # A boot only counts if the guest block came back; anything else stops the series.
     verdict=$(python3 -I -c 'import json,sys; m=json.load(open(sys.argv[1])); print(m.get("end_reason"), len(m.get("guest_block", [])))' "$P.meta.json" 2>/dev/null)
     if [[ "$verdict" != "guest block done "* || "${verdict##* }" == 0 ]]; then
         echo "== boot $i FAILED ($verdict): stopping the series. Last console lines:" | tee -a "$OUT/series.log"

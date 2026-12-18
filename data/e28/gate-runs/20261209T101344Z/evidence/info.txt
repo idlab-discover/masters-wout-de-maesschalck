@@ -1,0 +1,6 @@
+collected  2026-12-09T10:13:44Z
+provider   sev_guest
+generation 3
+kernel     7.0.0-34-generic
+sizes      report=1184 manifest=394 aux=0
+sha256     report.bin=ff0bd63549200ae7 manifest.bin=65d9c358de130d09 nonce.bin=1797da0966cdce38 

@@ -1,0 +1,27 @@
+    Finished `release` profile [optimized] target(s) in 0.50s
+     Running `target/release/xbuild configs/qemu-target.json`
+Building bldr...
+   Compiling bldr v0.1.0 (/home/wout/svsm_test/svsm-v71/boot/bldr)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.08s
+Building tdx-stage1...
+   Compiling stage1 v0.1.0 (/home/wout/svsm_test/svsm-v71/stage1)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.07s
+Building svsm...
+   Compiling release v0.1.0 (/home/wout/svsm_test/svsm-v71/release)
+   Compiling svsm v0.1.0 (/home/wout/svsm_test/svsm-v71/kernel)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 1.48s
+Building userinit...
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.03s
+Building igvmbuilder...
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.05s
+Region [0x810000-0x811000] merged with existing pre-validated area [0x811000-0x830000] -> [0x810000-0x830000]
+Region [0x812000-0x813000] merged with existing pre-validated area [0x810000-0x830000] -> [0x810000-0x830000]
+Region [0x813000-0x814000] merged with existing pre-validated area [0x810000-0x830000] -> [0x810000-0x830000]
+Building igvmmeasure...
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.06s
+
+===============================================================================================================
+igvmmeasure 'bin/coconut-qemu.igvm'
+Launch Digest: 88BC7FE26E378B2B286B8E86E06936A65283E67304E62B050AC07F37BC98096FC7FE7FEACE3171D31E0A5958A4CD8326
+===============================================================================================================
+

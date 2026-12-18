@@ -10,6 +10,7 @@ N, SEED = 2000, 42
 rng = random.Random(SEED)
 COUNTRIES = ["BE", "NL", "FR", "DE"]
 
+# Seeded synthetic transactions with about 3 % injected fraud patterns; returns (transactions, fraud ids).
 def make():
     txs, fraud = [], set()
     for i in range(N):
@@ -36,13 +37,16 @@ def make():
 
 TXS, FRAUD = make()
 
+# GET /batch hands out the unlabelled batch; POST /scores reports what the guest caught.
 class H(BaseHTTPRequestHandler):
+    # Serve the batch without labels.
     def do_GET(self):
         if self.path != "/batch":
             return self.send_error(404)
         b = json.dumps(TXS).encode()
         self.send_response(200); self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+    # Compare the guest's flags with the injected frauds and print the result.
     def do_POST(self):
         if self.path != "/scores":
             return self.send_error(404)
@@ -52,6 +56,7 @@ class H(BaseHTTPRequestHandler):
         print(f"received {len(sc)} scores | injected frauds {len(FRAUD)} | caught {tp} | "
               f"false alarms {fp} | missed {len(FRAUD)-tp}", flush=True)
         self.send_response(200); self.send_header("Content-Length", "0"); self.end_headers()
+    # Silence the per-request log.
     def log_message(self, *a): pass
 
 print(f"bank on 127.0.0.1:{PORT}, {N} txs, {len(FRAUD)} injected frauds (seed {SEED})", flush=True)

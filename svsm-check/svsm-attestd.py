@@ -1,31 +1,15 @@
 #!/usr/bin/env python3
-"""svsm-attestd.py -- the verifier's enrollment service: every guest that registers is gated and
-enrolled without anyone typing a command.
+"""svsm-attestd.py: the verifier's enrollment service. Every guest that registers is gated and enrolled
+without anyone typing a command.
 
-In the architecture the SVSM check (svsm_ek_check.py, run by gate-enroll.sh) is part of the verifier.
-Keylime 7.14.3 has no hook for it, so this service runs next to the verifier and registrar and drives
-the existing, unchanged gate. It reads the registrar's and the verifier's databases read-only, and only
-changes Keylime state through keylime_tenant (delete / regdelete) and the gate (add / regdelete).
+Keylime has no hook for the SVSM check, so this service polls the registrar and verifier databases (read-only)
+and drives the unchanged gate-enroll.sh. Per EK: run the gate once it is registered and active (exit 0 enrolled,
+1 rejected, 2 retry after RETRY s up to MAX_GATES, 3 already enrolled); retire an enrolled agent without a quote
+for DEAD s (or without a first quote FIRST s after enrollment) so the next boot's new EK can register; remove
+a rejected EK that registers again. Deleting never grants trust: the next EK must pass the gate, and the KBS
+repeats the SVSM check. Stop it before run-series.sh / run-ab.sh (they run the gate themselves).
 
-Per poll, for the agent UUID:
-  * a registered, active EK it has not decided on            -> run the gate
-        exit 0 enrolled  | 1 rejected (the gate removed the registration)
-        exit 2 undecided -> retry after RETRY s, at most MAX_GATES runs per EK, then remove it
-        exit 3 "already enrolled" -> enrolled if the verifier holds the agent
-  * an enrolled EK with no quote for DEAD s (VM quit, agent silent) -> delete + regdelete, so the
-    next boot's new EK can register (the registrar refuses a new EK under a known UUID). An agent that
-    has not sent its FIRST quote yet gets FIRST s from enrollment: before enrollment it fails
-    authentication and retries slowly, so the first quote can come more than a minute late (seen
-    2026-12-04: count 0 after 60 s), and a wrongly retired agent does not register again by itself
-  * a rejected / given-up EK that registers again              -> regdelete again, no new gate
-  * a verifier enrollment without a fresh quote while a NEW EK registers -> delete it first
-Deleting a registration never grants trust: the next EK must still pass the gate, and the KBS repeats
-the SVSM check before it releases a key.
-
-State (per EK) is kept in STATE so a restart does not re-gate a healthy, attesting agent.
-Not with run-series.sh / attest-auto.sh: they run the gate and the deletes themselves (stop this first).
-
-Usage:   svsm-attestd.py [--once]            (host, in its own tmux window; stdlib only)
+Usage:   svsm-attestd.py [--once]            (host, own tmux window; stdlib only)
 Settings (environment): UUID, REGDB, CVDB, GATE, TENANT, KEYLIME_ENV, STATE, LOG,
                         POLL (s, 2), DEAD (s, 60), FIRST (s, 300), RETRY (s, 20), MAX_GATES (3)
 """
@@ -47,10 +31,12 @@ FIRST = float(E("FIRST", "300"))
 MAX_GATES = int(E("MAX_GATES", "3"))
 
 
+# Current time (ATTESTD_NOW overrides it in the tests).
 def now() -> float:
     return float(E("ATTESTD_NOW", time.time()))           # ATTESTD_NOW: tests only
 
 
+# Write one event line to stdout and the log file.
 def log(event: str, **kw) -> None:
     line = f"{time.strftime('%FT%TZ', time.gmtime(now()))} {event} " + " ".join(f"{k}={v}" for k, v in kw.items())
     print(line, flush=True)
@@ -59,6 +45,7 @@ def log(event: str, **kw) -> None:
         f.write(line + "\n")
 
 
+# Run a read-only query on a Keylime database; None if it is missing or locked.
 def query(db: Path, sql: str):
     if not db.exists():
         return None
@@ -97,12 +84,14 @@ def keylime(*args: str, stdout=None) -> int:
                           stdout=stdout, stderr=subprocess.STDOUT).returncode
 
 
+# Run keylime_tenant -c CMD for the agent and log the exit code.
 def tenant(cmd: str) -> None:
     with LOG.open("a") as f:
         rc = keylime(TENANT, "-c", cmd, "-u", UUID, stdout=f)
     log("tenant", cmd=cmd, rc=rc)
 
 
+# Load the per-EK state.
 def load() -> dict:
     try:
         return json.loads(STATE.read_text())
@@ -110,12 +99,14 @@ def load() -> dict:
         return {}
 
 
+# Save the per-EK state atomically.
 def save(s: dict) -> None:
     tmp = STATE.with_suffix(".tmp")
     tmp.write_text(json.dumps(s, indent=1))
     os.replace(tmp, STATE)
 
 
+# Run the gate for an EK and record the outcome (enrolled, rejected, retry, given up).
 def run_gate(s: dict, ek: str) -> None:
     st = s.setdefault(ek, {"gates": 0})
     if st["gates"] >= MAX_GATES:
@@ -138,6 +129,7 @@ def run_gate(s: dict, ek: str) -> None:
         st.update(status="undecided", t=now(), retry_at=now() + RETRY)
 
 
+# One poll: compare registrar and verifier state with what we decided before, and act.
 def step(s: dict) -> None:
     reg, age = registrar(), verifier()
     if reg is None:
@@ -177,6 +169,7 @@ def step(s: dict) -> None:
         run_gate(s, ek)
 
 
+# Take the lock, then poll forever (or once with --once).
 def main() -> None:
     STATE.parent.mkdir(parents=True, exist_ok=True)
     lock = open(STATE.with_suffix(".lock"), "w")

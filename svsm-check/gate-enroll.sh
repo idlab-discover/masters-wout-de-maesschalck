@@ -1,30 +1,9 @@
 #!/bin/bash
-# gate-enroll.sh -- enroll the Keylime push agent ONLY if its vTPM is genuine.
-#
-# Keylime 7.14.3 in push mode makes no EK trust decision (any TPM is accepted).
-# This gate puts svsm_ek_check.py in front of `keylime_tenant -c add`:
-#
-#   1. the agent must be registered (registrar did credential activation: AK <-> EK)
-#   2. fresh 64-byte nonce, served with the guest collector by fileserver.py;
-#      you paste ONE line in the guest console (no SSH into the guest), the
-#      guest uploads evidence.tgz (SVSM report for OUR nonce + manifest)
-#   3. svsm_ek_check.py: AMD chain -> report (VMPL 0, measurement, TCB) ->
-#      REPORT_DATA == sha512(nonce || manifest) -> manifest EK == registered EK
-#   4. exit 0 (PASS) -> tenant -c add --push-model --tpm_policy <policy.json>
-#      exit 1 (FAIL) -> tenant -c regdelete, stop
-#      exit 2 (input error, e.g. AMD KDS rate limit) -> keep registration, stop
-#
-# Why this is sound: between step 3 and 4 the registrar refuses a different EK
-# for the same UUID (Keylime 7.14.3, registrar_agent.py), so the EK we checked
-# stays the EK whose AK Keylime will trust.
-#
-# Every run gets its own folder runs/<UTC time>/ with nonce, evidence, the
-# checker's result.json and gate.log: material for the evaluation chapter.
-#
-# Usage (host, in the tmux "keylime" session, after the agent registered):
-#   ~/svsm_test/svsm-check/gate-enroll.sh
-# Settings (environment): UUID, POLICY, REFERENCE, CERTS, REGDB, PY, TENANT,
-#   TIMEOUT (seconds to wait for the guest, default 300), FETCH=0 (no KDS downloads)
+# gate-enroll.sh: enroll the Keylime push agent only if its vTPM is the SVSM's. Keylime in push mode accepts any TPM,
+# so this runs svsm_ek_check.py (AMD chain, report, nonce, manifest EK == registered EK) before `keylime_tenant -c add`.
+# The guest's evidence loop fetches the nonce from fileserver.py and uploads its evidence. Exit 0 enrolled,
+# 1 rejected (registration deleted), 2 input error (registration kept). Each run is logged in runs/<UTC time>/.
+# Usage: gate-enroll.sh   Settings: UUID POLICY REFERENCE CERTS REGDB PY TENANT TIMEOUT (300) FETCH=0
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

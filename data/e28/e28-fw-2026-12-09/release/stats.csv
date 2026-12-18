@@ -1,0 +1,28 @@
+label,metric,description,n,mean,sd,sem,ci95_low,ci95_high,median,q1,q3,min,max
+nosvsm,firmware,firmware start -> kernel entry (est.),4,3.7887,0.0555,0.0278,3.7004,3.8770,3.7739,3.7596,3.8031,3.7393,3.8678
+nosvsm,pre_kernel,QEMU exec -> kernel entry (est.),4,3.7887,0.0555,0.0278,3.7004,3.8770,3.7739,3.7596,3.8031,3.7393,3.8678
+nosvsm,kernel,kernel entry -> 'Run /init' (printk),4,2.3817,0.1007,0.0504,2.2214,2.5419,2.3708,2.3091,2.4434,2.2820,2.5029
+nosvsm,to_login,QEMU exec -> login prompt,4,17.9094,0.0876,0.0438,17.7700,18.0488,17.8682,17.8636,17.9140,17.8605,18.0406
+nosvsm,g_initrd,guest: initrd start -> switch root (systemd),4,2.1997,0.0187,0.0093,2.1699,2.2294,2.1960,2.1881,2.2076,2.1818,2.2248
+nosvsm,mono_offset,printk clock - systemd monotonic clock (s),4,0.3586,0.0201,0.0101,0.3266,0.3907,0.3607,0.3461,0.3732,0.3345,0.3786
+nosvsm,debugcon_kib,debug-port output (KiB),4,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+nosvsm,console_kib,serial console output (KiB),4,78.9397,0.0916,0.0458,78.7939,79.0855,78.9668,78.9141,78.9924,78.8086,79.0166
+plain,firmware,firmware start -> kernel entry (est.),4,0.8387,0.0046,0.0023,0.8314,0.8460,0.8386,0.8367,0.8407,0.8332,0.8443
+plain,pre_kernel,QEMU exec -> kernel entry (est.),4,0.8387,0.0046,0.0023,0.8314,0.8460,0.8386,0.8367,0.8407,0.8332,0.8443
+plain,kernel,kernel entry -> 'Run /init' (printk),4,1.1020,0.0475,0.0237,1.0265,1.1776,1.0817,1.0754,1.1084,1.0720,1.1726
+plain,to_login,QEMU exec -> login prompt,4,13.4579,0.0150,0.0075,13.4340,13.4818,13.4572,13.4500,13.4651,13.4407,13.4765
+plain,g_initrd,guest: initrd start -> switch root (systemd),4,2.1954,0.0045,0.0022,2.1883,2.2026,2.1957,2.1927,2.1984,2.1901,2.2002
+plain,mono_offset,printk clock - systemd monotonic clock (s),4,0.2735,0.0100,0.0050,0.2576,0.2894,0.2707,0.2689,0.2753,0.2647,0.2879
+plain,debugcon_kib,debug-port output (KiB),4,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+plain,console_kib,serial console output (KiB),4,78.3457,0.4198,0.2099,77.6778,79.0136,78.2056,78.1443,78.4070,78.0117,78.9600
+svsm,svsm_start,QEMU exec -> first SVSM line,4,3.2190,0.0233,0.0116,3.1820,3.2561,3.2195,3.2070,3.2315,3.1910,3.2462
+svsm,svsm_init,first SVSM line -> SVSM 'Launching Firmware',4,0.0572,0.0028,0.0014,0.0527,0.0617,0.0564,0.0557,0.0580,0.0549,0.0613
+svsm,firmware,firmware start -> kernel entry (est.),4,4.4994,0.0282,0.0141,4.4545,4.5442,4.5080,4.4905,4.5169,4.4592,4.5221
+svsm,pre_kernel,QEMU exec -> kernel entry (est.),4,7.7757,0.0256,0.0128,7.7350,7.8163,7.7746,7.7575,7.7928,7.7488,7.8046
+svsm,kernel,kernel entry -> 'Run /init' (printk),4,2.9813,0.0298,0.0149,2.9339,3.0287,2.9878,2.9733,2.9958,2.9396,3.0099
+svsm,to_login,QEMU exec -> login prompt,4,22.6286,0.0653,0.0327,22.5246,22.7325,22.6105,22.5966,22.6424,22.5710,22.7222
+svsm,g_initrd,guest: initrd start -> switch root (systemd),4,2.2165,0.0272,0.0136,2.1732,2.2598,2.2162,2.1980,2.2348,2.1868,2.2468
+svsm,g_agent_started,kernel entry -> keylime-push-agent active,4,7.6180,0.0249,0.0124,7.5784,7.6576,7.6135,7.6029,7.6287,7.5937,7.6514
+svsm,mono_offset,printk clock - systemd monotonic clock (s),4,0.5618,0.0558,0.0279,0.4730,0.6506,0.5460,0.5344,0.5735,0.5131,0.6420
+svsm,debugcon_kib,debug-port output (KiB),4,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+svsm,console_kib,serial console output (KiB),4,85.7515,0.0882,0.0441,85.6112,85.8918,85.7627,85.6880,85.8262,85.6543,85.8262

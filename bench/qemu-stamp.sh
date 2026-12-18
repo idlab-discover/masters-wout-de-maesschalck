@@ -1,14 +1,6 @@
 #!/bin/bash
-# qemu-stamp.sh -- stand-in for QEMU, used only by the E27 timing runs (run-series.sh sets QEMU=<this>).
-#
-# launch-vm.sh and launch-vm-nosvsm.sh call "$QEMU" (under sudo). This wrapper
-#   1. prints "@@QEMU_EXEC <epoch>" on the console just before it execs the real QEMU, so bootlog.py
-#      knows when QEMU itself started (not when the launcher started: it sleeps 2 s first);
-#   2. if bootlog.py created the FIFO debugcon.fifo next to this file, points QEMU's -debugcon at it
-#      instead of the file, so the OVMF/SVSM debug lines get timestamps too.
-# Nothing else in the command line changes. Calls without -machine (launch-vm.sh's slirp probe
-# "-netdev help") pass straight through. The real QEMU comes from qemu-stamp.conf (REAL=...),
-# because sudo drops the caller's environment.
+# qemu-stamp.sh: stand-in for QEMU in the E28 runs. Prints "@@QEMU_EXEC <epoch>", points -debugcon at bootlog.py's
+# FIFO if it exists, then execs the real QEMU (REAL= in qemu-stamp.conf, because sudo drops the environment).
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REAL=""
 # shellcheck source=/dev/null

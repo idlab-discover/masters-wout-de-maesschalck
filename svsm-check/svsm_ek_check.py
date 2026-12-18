@@ -1,25 +1,15 @@
 #!/usr/bin/env python3
-"""svsm_ek_check.py -- is this vTPM EK vouched for by a genuine AMD SEV-SNP chip, via the SVSM?
+"""svsm_ek_check.py: is this vTPM EK vouched for by a genuine AMD SEV-SNP chip, via the SVSM?
 
-Off-guest verifier for COCONUT-SVSM vTPM evidence (thesis, Wout De Maesschalck, 2026).
-It answers one question: "may Keylime (or anyone) trust the TPM whose EK is X?"
-by checking the chain
+Checks the chain  pinned AMD ARK -> ASK -> VCEK -> SVSM report (VMPL 0) -> REPORT_DATA = SHA-512(nonce || manifest)
+-> vTPM EK in the manifest == EK X, plus measurement, policy and minimum TCB from reference.json.
 
-    pinned AMD ARK -> ASK -> VCEK -> SVSM attestation report (VMPL 0)
-        -> REPORT_DATA = SHA-512(nonce || manifest) -> vTPM entry in manifest == EK X
-
-Usage (host, with the Keylime venv's python, which has `cryptography`):
+Usage (with the Keylime venv's python, which has `cryptography`):
     python -I svsm_ek_check.py --evidence DIR --certs DIR --reference reference.json \
         (--ek-tpm-b64 FILE | --registrar-db reg_data.sqlite --agent-id UUID) [--fetch] [--json OUT]
-
-DIR (evidence) must contain: report.bin (outblob), manifest.bin (manifestblob),
-nonce.bin (the 64-byte inblob the VERIFIER chose). --certs holds ark.pem, ask.pem,
-vcek.pem; with --fetch, missing ones are downloaded from AMD KDS and cached there.
-
-Exit code 0 = all checks passed, 1 = at least one failed, 2 = usage/input error.
-
-Every check is explained in attestation/e8-amd-chain.md and keylime-svsm-vtpm.md §4.
-Offsets: AMD SEV-SNP ABI spec 56860 (report v3+), cross-checked in virtee `sev` 7.1.0.
+DIR holds report.bin, manifest.bin and nonce.bin (the 64 bytes the verifier chose); --certs holds ark.pem,
+ask.pem, vcek.pem (--fetch downloads missing ones from AMD KDS). Exit 0 all checks passed, 1 a check failed,
+2 usage or input error. Offsets: AMD SEV-SNP ABI spec 56860, cross-checked with virtee sev 7.1.0.
 """
 import argparse
 import base64
@@ -58,17 +48,20 @@ class Result:
     def __init__(self):
         self.items = []
 
+    # Record one check and print OK or FAIL with the reason.
     def add(self, name, ok, detail):
         self.items.append({"check": name, "ok": bool(ok), "detail": detail})
         print(f"{'OK  ' if ok else 'FAIL'} {name:28} {detail}")
         return ok
 
+    # True if every check passed.
     @property
     def ok(self):
         return all(i["ok"] for i in self.items)
 
 
 # --- report parsing ------------------------------------------------------------
+# Parse the fields of an SNP attestation report (ABI 56860, 0x4A0 bytes).
 def parse_report(rep: bytes) -> dict:
     if len(rep) != 0x4A0:
         raise ValueError(f"report is {len(rep)} bytes, expected 0x4A0 (1184)")
@@ -94,18 +87,19 @@ def parse_report(rep: bytes) -> dict:
 
 
 # --- certificates ----------------------------------------------------------------
+# Load a PEM or DER certificate.
 def load_cert(path: Path) -> x509.Certificate:
     data = path.read_bytes()
     return x509.load_pem_x509_certificate(data) if b"-----BEGIN" in data else x509.load_der_x509_certificate(data)
 
 
+# SHA-256 fingerprint as colon-separated hex.
 def fingerprint(cert: x509.Certificate) -> str:
     return cert.fingerprint(hashes.SHA256()).hex(":").upper()
 
 
 def signed_by(cert: x509.Certificate, issuer: x509.Certificate) -> bool:
-    """Verify cert's signature with issuer's public key. AMD's ARK/ASK use RSA-PSS
-    (SHA-384, salt 48); the parameters are read from the certificate itself."""
+    """Verify cert's signature with issuer's key (AMD uses RSA-PSS SHA-384, salt 48)."""
     pub = issuer.public_key()
     try:
         if isinstance(pub, rsa.RSAPublicKey):
@@ -122,6 +116,7 @@ def signed_by(cert: x509.Certificate, issuer: x509.Certificate) -> bool:
         return False
 
 
+# True if the certificate is valid now.
 def valid_now(cert: x509.Certificate) -> bool:
     now = datetime.datetime.now(datetime.timezone.utc)
     nb = getattr(cert, "not_valid_before_utc", None) or cert.not_valid_before.replace(tzinfo=datetime.timezone.utc)
@@ -129,12 +124,14 @@ def valid_now(cert: x509.Certificate) -> bool:
     return nb <= now <= na
 
 
+# Decode a DER INTEGER.
 def der_int(raw: bytes) -> int:
     if raw[0] != 0x02:
         raise ValueError("not a DER INTEGER")
     return int.from_bytes(raw[2:2 + raw[1]], "big")
 
 
+# The VCEK's TCB and hardware-ID extensions.
 def vcek_extensions(vcek: x509.Certificate) -> dict:
     out = {}
     for ext in vcek.extensions:
@@ -150,6 +147,7 @@ def vcek_extensions(vcek: x509.Certificate) -> dict:
     return out
 
 
+# AMD KDS URL of the VCEK for this chip and TCB.
 def kds_vcek_url(r: dict) -> str:
     t = r["tcb"]
     return (f"{KDS}/{r['chip_id'][:8].hex()}?fmcSPL={t['fmc']:02d}&blSPL={t['bl']:02d}"
@@ -157,9 +155,7 @@ def kds_vcek_url(r: dict) -> str:
 
 
 def fetch_certs(certs: Path, r: dict) -> None:
-    """Download missing ARK/ASK/VCEK from AMD KDS into `certs` (a cache: KDS rate-limits,
-    HTTP 429). Downloaded certs are NOT trusted because of where they came from: the ARK
-    is checked against the pinned fingerprint, everything else against the ARK."""
+    """Download missing ARK/ASK/VCEK from AMD KDS into `certs` (a cache: KDS rate-limits)."""
     certs.mkdir(parents=True, exist_ok=True)
     if not (certs / "ark.pem").exists() or not (certs / "ask.pem").exists():
         pem = urllib.request.urlopen(f"{KDS}/cert_chain", timeout=30).read()
@@ -175,8 +171,7 @@ def fetch_certs(certs: Path, r: dict) -> None:
 
 # --- manifest -------------------------------------------------------------------
 def parse_manifest(m: bytes) -> dict:
-    """COCONUT GUID table (kernel/src/protocols/attest.rs, GuidTable::to_vec):
-    16 B table GUID (LE) | u32 total length | u32 count | count x (16 B GUID, u32 off, u32 len) | data"""
+    """Parse COCONUT's GUID table (kernel/src/protocols/attest.rs) into {guid: bytes}."""
     if len(m) < 24:
         raise ValueError("manifest shorter than its header")
     if uuid.UUID(bytes_le=m[:16]) != MANIFEST_GUID:
@@ -217,6 +212,7 @@ def keylime_ek(args) -> bytes:
 
 
 # --- main --------------------------------------------------------------------------
+# Run all checks and print the verdict.
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--evidence", required=True, type=Path)

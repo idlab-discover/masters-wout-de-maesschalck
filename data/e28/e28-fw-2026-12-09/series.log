@@ -1,0 +1,69 @@
+== run-ab ROUNDS=5 2026-12-09T08:57:50Z MEM=4G host cc-education1 kernel 7.1.0-svsm+
+ad081121a0245f16427184fac821344bbe24faf2d350bc65daf80b88cb9dda39  /home/wout/svsm_test/OVMF_COCONUT.fd
+2c2b9d1896269a23017b1bddc24296e8f218cb4fb223fa7313ad447ccb575f6f  /home/wout/svsm_test/release-fw/OVMF_RELEASE.fd
+ff9a6284f985e127e8c634530878d63da573f76105184b5a24791725b862d295  /home/wout/svsm_test/svsm-v71/bin/coconut-qemu.igvm
+767107f43fd788ebcde60b00f35626898f0247dcd5153d30fee02e6fbefb1e50  /home/wout/svsm_test/release-fw/coconut-qemu-release.igvm
+87aa3351953cff2798dceebae5a782cfb4f92c1cbc7b7d0aefc002bee37f4014  /home/wout/svsm_test/release-fw/esp-nosvsm-current.img
+d920ae9345c407656908f6dca1736b3a556298fa9cfc396cb1a0153ce43b99aa  /home/wout/svsm_test/svsm-guest/esp-verity.img
+5eeb9ab03e047acee6b757b6372113150e63060f590305411e22ac067632aeed  /home/wout/svsm_test/svsm-guest/rootfs.img
+== debug plain boot 1 08:57:50
+   ok
+== debug nosvsm boot 1 08:58:15
+   ok
+== debug svsm boot 1 08:58:49
+   ok
+== release plain boot 1 08:59:32
+   ok
+== release nosvsm boot 1 08:59:55
+   ok
+== release svsm boot 1 09:00:25
+   ok
+== debug plain boot 2 09:00:59
+   ok
+== debug nosvsm boot 2 09:01:24
+   ok
+== debug svsm boot 2 09:01:58
+   ok
+== release plain boot 2 09:02:42
+   ok
+== release nosvsm boot 2 09:03:04
+   ok
+== release svsm boot 2 09:03:35
+   ok
+== debug plain boot 3 09:04:09
+   ok
+== debug nosvsm boot 3 09:04:34
+   ok
+== debug svsm boot 3 09:05:08
+   ok
+== release plain boot 3 09:05:52
+   ok
+== release nosvsm boot 3 09:06:14
+   ok
+== release svsm boot 3 09:06:44
+   ok
+== debug plain boot 4 09:07:18
+   ok
+== debug nosvsm boot 4 09:07:43
+   ok
+== debug svsm boot 4 09:08:17
+   ok
+== release plain boot 4 09:09:00
+   ok
+== release nosvsm boot 4 09:09:23
+   ok
+== release svsm boot 4 09:09:53
+   ok
+== debug plain boot 5 09:10:27
+   ok
+== debug nosvsm boot 5 09:10:51
+   ok
+== debug svsm boot 5 09:11:26
+   ok
+== release plain boot 5 09:12:09
+   ok
+== release nosvsm boot 5 09:12:31
+   ok
+== release svsm boot 5 09:13:01
+   ok
+== done; analyse: python3 /home/wout/svsm_test/bench/analyse.py /home/wout/svsm_test/logs/e28-fw-2026-12-09/debug --skip-first ; python3 /home/wout/svsm_test/bench/analyse.py /home/wout/svsm_test/logs/e28-fw-2026-12-09/release --skip-first

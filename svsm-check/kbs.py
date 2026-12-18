@@ -1,45 +1,20 @@
 #!/usr/bin/env python3
-"""kbs.py -- the developer's key broker (KBS): release the LUKS key of the extensions disk
-only to a guest that is attested right now (thesis, Wout De Maesschalck, 2026; design:
-attestation/architecture.md §3 steps 6-8 and §7, release rule: attestation/keylime-status-for-kbs.md §5).
-
-Protocol (push-compatible: the guest opens every connection, nothing listens in the guest):
+"""kbs.py: the developer's key broker (KBS). Releases the LUKS key of the extensions disk only to a guest
+that is attested right now. The guest opens every connection; nothing listens in the guest.
 
     GET  /kbs/v0/challenge  -> 64 random bytes n (single use, expires after --nonce-ttl s)
-    POST /kbs/v0/key        <- gzip'ed tar with
-                                 report.bin    SVSM attestation report (outblob), made with
-                                               inblob = SHA-512(n || pk.der)
-                                 manifest.bin  SVSM services manifest (manifestblob)
-                                 pk.der        the guest's fresh RSA public key (SubjectPublicKeyInfo, DER)
-                                 nonce.bin     n (only to look it up; the KBS uses its OWN copy)
-                                 agent_uuid    Keylime agent UUID (a lookup hint only; the EK match binds)
-                            -> 200 + RSA-OAEP-SHA256(pk, key)   (application/octet-stream)
-                               403 + "REFUSED: <reason>"        (text/plain)
+    POST /kbs/v0/key        <- gzip'ed tar: report.bin (SVSM report with inblob = SHA-512(n || pk.der)),
+                               manifest.bin, pk.der (the guest's fresh RSA key), nonce.bin, agent_uuid
+                            -> 200 + RSA-OAEP-SHA256(pk, key)  |  403 + "REFUSED: <reason>"
 
-Release rule, in this order (each step relies on the ones before it):
-  1. n was issued by this KBS, is unexpired and unused. It is spent now, whatever the outcome.
-  2. svsm_ek_check.py (unchanged, the checker of the enrollment gate) PASSes on report + manifest
-     with nonce := SHA-512(n || pk.der) recomputed HERE. That covers the pinned AMD chain, VCEK TCB
-     and chip ID, the signature, VMPL 0, policy, measurement, minimum TCB,
-     REPORT_DATA == SHA-512(inblob || manifest) -- so the AMD-signed report binds n, pk and the
-     manifest -- and manifest vTPM EK == the EK Keylime's registrar holds for this UUID.
-  3. The registrar row for the UUID is active (credential activation done).
-  4. Keylime's verifier (REST over mutual TLS) says attestation_status == PASS and the last
-     successful attestation is at most max_age_seconds old (PASS stays up to 10 s after an agent
-     dies: E20). Any other status refuses.
-  5. Keylime's tpm_policy is no weaker than the KBS's release policy: for every PCR the KBS requires,
-     Keylime enforces it and every value Keylime accepts is one the KBS accepts.
-  6. Return the key encrypted to pk. Only the guest that holds the private key can read it.
+Release rule, in order: (1) n was issued here, is unexpired and unused (spent now); (2) svsm_ek_check.py passes
+with the nonce recomputed here, so the AMD-signed report binds n, pk and the manifest, and the manifest EK is the
+EK Keylime's registrar holds; (3) the registrar row is active; (4) Keylime reports PASS, at most max_age_seconds
+old; (5) Keylime's tpm_policy is no weaker than the KBS's release policy; (6) return the key encrypted to pk.
+The KBS needs no key of its own: a fake KBS can only hand out a wrong key (denial of service), so plain HTTP.
 
-What the KBS does NOT need: a key of its own the guest trusts. A fake KBS learns nothing secret (n, the
-report, the EK and pk are public) and can only hand out a wrong key, which either fails to unlock the
-disk or unlocks one whose sysext does not match the measured svsm.sysext_roothash (step 3b): denial
-of service, out of scope. So the guest <-> KBS channel is plain HTTP.
-
-Run on the host with the Keylime venv's python (it has `cryptography`), in isolated mode:
-    ~/svsm_test/keylime-venv/bin/python -I ~/svsm_test/svsm-check/kbs.py
+Run with the Keylime venv's python:  ~/svsm_test/keylime-venv/bin/python -I ~/svsm_test/svsm-check/kbs.py
 Paths default to $SVSM_TEST (else ~/svsm_test); the release policy is re-read for every request.
-Standard library + `cryptography` only.
 """
 import argparse
 import datetime
@@ -72,6 +47,7 @@ MEMBERS = {"report.bin": (0x4A0, 0x4A0), "manifest.bin": (24, 8192), "pk.der": (
 MIN_RSA_BITS = 2048
 
 
+# UTC time stamp for log lines and run folders.
 def utc(ts=None):
     return datetime.datetime.fromtimestamp(ts if ts is not None else time.time(),
                                            datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -87,14 +63,15 @@ class Malformed(Exception):
 
 # --- nonces ---------------------------------------------------------------------------
 class NonceStore:
-    """Single-use nonces with a lifetime. take() removes the nonce whether or not the
-    request that follows is granted: one nonce, one try."""
+    """Single-use nonces with a lifetime; take() spends a nonce whatever the outcome."""
 
+    # Empty store with a nonce lifetime and a size limit.
     def __init__(self, ttl, limit=1000):
         self.ttl, self.limit = ttl, limit
         self.lock = threading.Lock()
         self.issued = {}                                   # nonce bytes -> expiry (monotonic)
 
+    # Issue a fresh 64-byte nonce.
     def new(self):
         n = secrets.token_bytes(64)
         with self.lock:
@@ -105,6 +82,7 @@ class NonceStore:
             self.issued[n] = now + self.ttl
         return n
 
+    # Spend a nonce: True if it was issued here and has not expired.
     def take(self, n):
         with self.lock:
             exp = self.issued.pop(n, None)
@@ -116,8 +94,7 @@ class NonceStore:
 
 # --- request parsing --------------------------------------------------------------------
 def read_request(body: bytes) -> dict:
-    """The tarball, read in memory: only the expected regular files, each within its size
-    range, no paths, nothing extracted to disk."""
+    """Read the request tarball in memory: only the expected regular files, each within its size range."""
     if len(body) > MAX_BODY:
         raise Malformed("request too large")
     try:
@@ -148,6 +125,7 @@ def read_request(body: bytes) -> dict:
     return files
 
 
+# Load the guest's RSA public key (DER) and require at least 2048 bits.
 def load_pk(der: bytes):
     try:
         pk = serialization.load_der_public_key(der)
@@ -159,14 +137,14 @@ def load_pk(der: bytes):
 
 
 # --- the checks -------------------------------------------------------------------------
+# The release decision and its inputs (policy, registrar, Keylime verifier, SVSM check).
 class KBS:
+    # Keep the settings, the nonce store and the Keylime TLS context.
     def __init__(self, a):
         self.a = a
         self.nonces = NonceStore(a.nonce_ttl)
         self.ctx = ssl.create_default_context(cafile=str(a.verifier_ca))
-        # Python >= 3.13 adds VERIFY_X509_STRICT, which refuses CA certificates without an Authority Key
-        # Identifier (Keylime's self-made CA may lack one; curl accepts it). Trust still comes only from the
-        # pinned Keylime CA file, hostname checking stays on.
+        # Python >= 3.13 refuses CA certificates without an Authority Key Identifier (Keylime's own CA may lack one).
         self.ctx.verify_flags &= ~getattr(ssl, "VERIFY_X509_STRICT", 0)
         self.ctx.load_cert_chain(str(a.client_cert), str(a.client_key))
         # never through a proxy: the KBS <-> Keylime link is a direct, authenticated one
@@ -174,6 +152,7 @@ class KBS:
                                                   urllib.request.HTTPSHandler(context=self.ctx))
         self.run_lock = threading.Lock()
 
+    # Read the release policy (required PCRs, maximum age of the last PASS).
     def policy(self) -> dict:
         p = json.loads(Path(self.a.release_policy).read_text())
         req = p.get("required_pcrs")
@@ -190,6 +169,7 @@ class KBS:
         p.setdefault("max_age_seconds", 5)
         return p
 
+    # Run svsm_ek_check.py on the request's report and manifest with the KBS's own nonce.
     def svsm_check(self, files, inblob, rundir: Path) -> None:
         ev = rundir / "evidence"
         ev.mkdir()
@@ -206,6 +186,7 @@ class KBS:
             why = "; ".join(f.split("  ")[0] for f in fails) or (p.stderr.strip().splitlines() or ["?"])[-1]
             raise Refused(f"SVSM report check failed (exit {p.returncode}): {why}")
 
+    # Require an active registrar row for the agent.
     def registrar_active(self, agent_id) -> None:
         con = sqlite3.connect(f"file:{self.a.registrar_db}?mode=ro", uri=True)
         try:
@@ -217,6 +198,7 @@ class KBS:
         if not row[0]:
             raise Refused("registrar entry not active (credential activation not done)")
 
+    # Ask Keylime's verifier (mutual TLS) for the agent's attestation status.
     def keylime_status(self, agent_id) -> dict:
         url = f"{self.a.verifier_url.rstrip('/')}/agents/{agent_id}"
         try:
@@ -231,6 +213,7 @@ class KBS:
             res = res[agent_id]
         return res
 
+    # Apply the release rule; return the key encrypted to the guest's key, or raise Refused.
     def decide(self, files, rundir: Path) -> bytes:
         pol = self.policy()
         n = files["nonce.bin"]
@@ -258,6 +241,7 @@ class KBS:
         return pk.encrypt(secret, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()),
                                                algorithm=hashes.SHA256(), label=None))
 
+    # Create a new per-request run folder.
     def new_rundir(self) -> Path:
         with self.run_lock:
             base = Path(self.a.runs_dir) / datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
@@ -265,15 +249,14 @@ class KBS:
         return base
 
 
+# Normalise a PCR value for comparison (lower case, no 0x).
 def norm(v) -> str:
     v = str(v).strip().lower()
     return v[2:] if v.startswith("0x") else v
 
 
 def policy_weaknesses(tpm_policy, required: dict) -> list:
-    """Keylime's tpm_policy (a JSON string inside the JSON, E20) must enforce every PCR the KBS
-    requires, and allow nothing for it that the KBS would not allow. Containing the good value is
-    not enough: a policy ["good", "evil"] PASSes a guest that shows "evil"."""
+    """Ways in which Keylime's tpm_policy is weaker than the KBS's required PCR values (empty list = fine)."""
     if isinstance(tpm_policy, str):
         try:
             tpm_policy = json.loads(tpm_policy)
@@ -300,6 +283,7 @@ def policy_weaknesses(tpm_policy, required: dict) -> list:
 
 
 # --- HTTP -------------------------------------------------------------------------------
+# HTTP front end: challenge and key endpoints.
 class Handler(http.server.BaseHTTPRequestHandler):
     server_version = "thesis-kbs/0"
     kbs: KBS = None
@@ -307,6 +291,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):                       # one line per request, UTC
         print(f"{utc()} {self.client_address[0]} {fmt % args}", flush=True)
 
+    # Send a reply with a body.
     def reply(self, code, body: bytes, ctype="text/plain; charset=utf-8"):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
@@ -315,11 +300,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    # GET /kbs/v0/challenge: issue a nonce.
     def do_GET(self):
         if self.path != "/kbs/v0/challenge":
             return self.reply(404, b"not found\n")
         self.reply(200, self.kbs.nonces.new(), "application/octet-stream")
 
+    # POST /kbs/v0/key: decide, log the decision in the run folder, reply.
     def do_POST(self):
         if self.path != "/kbs/v0/key":
             return self.reply(404, b"not found\n")
@@ -357,6 +344,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.reply(code, out, ctype)
 
 
+# Parse the settings and serve.
 def main() -> int:
     home = Path(os.environ.get("SVSM_TEST") or Path.home() / "svsm_test")
     chk, cv = home / "svsm-check", home / "keylime-state" / "cv_ca"
