@@ -112,11 +112,11 @@ EOF
 waited=0
 # "tar can read the whole archive" = the upload is complete, not half-written
 until [[ -s "$RUN/evidence.tgz" ]] && tar tzf "$RUN/evidence.tgz" >/dev/null 2>&1; do
-    sleep 2; waited=$((waited + 2))
-    (( waited < TIMEOUT )) || die "no evidence after ${TIMEOUT}s; registration kept, rerun the gate"
+    sleep 0.2; waited=$((waited + 1))          # E27: was every 2 s
+    (( waited < TIMEOUT * 5 )) || die "no evidence after ${TIMEOUT}s; registration kept, rerun the gate"
 done
 kill "$FS_PID" 2>/dev/null || true
-echo "   evidence.tgz received after ~${waited}s"
+echo "   evidence.tgz received after ~$((waited / 5))s"
 
 mkdir -p "$RUN/evidence"
 tar xzf "$RUN/evidence.tgz" -C "$RUN/evidence"

@@ -1,0 +1,12 @@
+{
+  "required_pcrs": {
+    "4": [
+      "17503085f08cf987bfa22845dfe9207ec5a3d1ab7fc325ac2b252e544d5ca6fc"
+    ],
+    "12": [
+      "73429048c0eec39c36da1c8b36212bc0a5d77c5a849e8e2e60d92468cd057fb3"
+    ]
+  },
+  "max_age_seconds": 5,
+  "key_file": "/home/wout/svsm_test/svsm-guest/keyserve/test-luks.key"
+}

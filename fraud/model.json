@@ -1,0 +1,12 @@
+{
+  "version": "toy-1",
+  "bias": -5.2,
+  "weights": {
+    "amount_ratio": 6.0,
+    "night": 1.2,
+    "country_mismatch": 2.6,
+    "merchant_risk": 2.0,
+    "velocity": 3.5
+  },
+  "threshold": 0.5
+}

@@ -1,21 +1,19 @@
-# Third-party sources and build products (see README for install steps)
-qemu*/
-svsm*/
-edk2/
-igvm/
-keylime/
-keylime-venv/
-keylime-state/
-rust-keylime/
-svsm-guest/
-*.pem
-*.key
-*.crt
+# build outputs, images, state and keys never go in the repo
 *.img
-*.qcow2
-*.raw
 *.efi
-*.squashfs
+*.igvm
 *.fd
-*.bak
-*.log
+*.raw
+*.key
+*.pem
+*.crt
+__pycache__/
+keylime-state/
+keylime-venv/
+svsm-guest/*
+!svsm-guest/01-netcfg.yaml
+svsm-check/runs/
+svsm-check/kbs-runs/
+svsm-check/attestd-state.json
+logs/
+local.env
